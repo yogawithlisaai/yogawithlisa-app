@@ -7,7 +7,14 @@ export default function Home() {
     <PageShell heroDark>
       {/* Hero — Lisa's real photo, full bleed */}
       <section className="relative flex min-h-[92vh] items-center justify-center overflow-hidden bg-[var(--color-dark)]">
-        <img src="/brand/hero.jpg" alt="Lisa in practice" className="absolute inset-0 h-full w-full object-cover" />
+        <img
+          src="/brand/hero.jpg"
+          alt="Lisa in practice"
+          className="absolute inset-0 h-full w-full object-cover"
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
+        />
         <div
           className="absolute inset-0"
           style={{ background: "linear-gradient(180deg, rgba(26,26,26,0.45) 0%, rgba(26,26,26,0.25) 45%, rgba(26,26,26,0.7) 100%)" }}
@@ -47,11 +54,41 @@ export default function Home() {
               </h2>
               <p className="mt-3 max-w-md text-[var(--color-ink-soft)]">
                 A 3-part vertical-format series, made for your phone. Start your day grounded,
-                free, always. Download the app to take it with you.
+                free, always. No login and no credit card required.
               </p>
             </div>
             <Link href="/classes" className="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)] hover:opacity-70">
               View all classes →
+            </Link>
+          </div>
+          <Link
+            href="/classes#free-1"
+            className="mt-8 inline-block rounded-full bg-[var(--color-ink)] px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-white transition-opacity hover:opacity-85"
+          >
+            Start Day 1 Free →
+          </Link>
+        </div>
+      </section>
+
+      {/* Pricing teaser — cream band, always visible, no account required to see it */}
+      <section className="bg-[var(--color-cream)] px-5 py-20 sm:px-6">
+        <div className="mx-auto max-w-[1200px] text-center">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)]">
+            Membership
+          </p>
+          <h2 className="mt-3 font-serif text-3xl text-[var(--color-ink)] sm:text-4xl">
+            Full access from <em className="italic">$16.99/month</em>
+          </h2>
+          <p className="mx-auto mt-4 max-w-lg text-[var(--color-ink-soft)]">
+            The full class library, new classes monthly, MindShift AI check-ins, member recipes,
+            and in-person perks. Start with a 7-day free trial.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/pricing"
+              className="rounded-full bg-[var(--color-ink)] px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-white transition-opacity hover:opacity-85"
+            >
+              See pricing & start trial
             </Link>
           </div>
         </div>
@@ -106,7 +143,7 @@ export default function Home() {
             {[
               { href: "/classes", title: "Classes", desc: "On-demand video library by duration, level, and style." },
               { href: "/recipes", title: "Recipes", desc: "Filterable vegan & gluten-free recipes with real photos." },
-              { href: "/mindshift", title: "MindShift", desc: "Log your practice, track streaks, get recommendations." },
+              { href: "/mindshift", title: "MindShift", desc: "MindShift AI: log your practice, track streaks, get personalized recommendations." },
               {
                 href: "https://aetherayoga.com/bali.html",
                 title: "Retreats",

@@ -52,23 +52,32 @@ export function Nav({ overDark = false }: { overDark?: boolean }) {
           </a>
         )}
 
-        {session ? (
-          <button
-            onClick={handleSignOut}
-            className="text-xs font-semibold uppercase tracking-widest transition-colors"
-            style={{ color: dark ? "var(--color-white)" : "var(--color-ink)" }}
-          >
-            Sign out
-          </button>
-        ) : (
+        <div className="flex items-center gap-6">
           <Link
-            href="/sign-in"
+            href="/pricing"
             className="text-xs font-semibold uppercase tracking-widest transition-colors"
             style={{ color: dark ? "var(--color-white)" : "var(--color-ink)" }}
           >
-            Sign in
+            Pricing
           </Link>
-        )}
+          {session ? (
+            <button
+              onClick={handleSignOut}
+              className="text-xs font-semibold uppercase tracking-widest transition-colors"
+              style={{ color: dark ? "var(--color-white)" : "var(--color-ink)" }}
+            >
+              Sign out
+            </button>
+          ) : (
+            <Link
+              href="/sign-in"
+              className="text-xs font-semibold uppercase tracking-widest transition-colors"
+              style={{ color: dark ? "var(--color-white)" : "var(--color-ink)" }}
+            >
+              Sign in
+            </Link>
+          )}
+        </div>
       </div>
     </header>
   );

@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { postJson } from "@/lib/fetch-json";
+import { useStartTrial } from "@/lib/use-start-trial";
 
 const PERKS = [
   "Full access to MindShift AI",
@@ -19,13 +18,7 @@ const PERKS = [
  */
 export function MembershipSection() {
   const [plan, setPlan] = useState<"monthly" | "yearly">("monthly");
-
-  const checkout = useMutation({
-    mutationFn: () => postJson<{ url: string }>("/api/billing/checkout", { plan }),
-    onSuccess: (data) => {
-      window.location.href = data.url;
-    },
-  });
+  const { start, isPending, isError } = useStartTrial();
 
   return (
     <section id="membership" className="scroll-mt-24 bg-[var(--color-cream)] px-5 py-20 sm:px-6">
@@ -65,13 +58,13 @@ export function MembershipSection() {
 
         <button
           type="button"
-          onClick={() => checkout.mutate()}
-          disabled={checkout.isPending}
+          onClick={() => start(plan)}
+          disabled={isPending}
           className="mt-8 block w-full rounded-full bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-[var(--color-ink)] transition-opacity hover:opacity-90 disabled:opacity-60 sm:mx-auto sm:w-auto sm:px-9"
         >
-          {checkout.isPending ? "Redirecting…" : "Start your 7-day free trial"}
+          {isPending ? "Redirecting…" : "Start your 7-day free trial"}
         </button>
-        {checkout.isError && (
+        {isError && (
           <p className="mt-3 text-sm text-[#f2b8ab]">Something went wrong. Please try again.</p>
         )}
         <p className="mt-4 text-xs text-white/40">Card required. Cancel anytime.</p>

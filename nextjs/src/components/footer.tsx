@@ -55,6 +55,7 @@ export function Footer() {
             <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-white/35">Explore</p>
             <ul className="space-y-3 text-sm text-white/65">
               <li><Link href="/classes" className="hover:text-white">Classes</Link></li>
+              <li><Link href="/pricing" className="hover:text-white">Pricing</Link></li>
               <li><Link href="/recipes" className="hover:text-white">Recipes</Link></li>
               <li><Link href="/mindshift" className="hover:text-white">MindShift</Link></li>
               {wellnessTrackerEnabled && (
@@ -68,6 +69,7 @@ export function Footer() {
               <li><Link href="/book" className="hover:text-white">Book with Lisa</Link></li>
               <li><a href="https://calendly.com/lisaeshunwilson/30min" target="_blank" rel="noreferrer" className="hover:text-white">Discovery Call</a></li>
               <li><Link href="/privacy" className="hover:text-white">Privacy</Link></li>
+              <li><Link href="/terms" className="hover:text-white">Terms</Link></li>
               {session && (
                 <li>
                   <button onClick={handleSignOut} className="hover:text-white">

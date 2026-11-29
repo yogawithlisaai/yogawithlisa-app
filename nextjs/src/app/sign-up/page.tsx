@@ -6,6 +6,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { PageShell } from "@/components/page-shell";
 import { GoogleLogo } from "@/components/google-logo";
 import { createClient } from "@/lib/supabase/client";
+import { postJson } from "@/lib/fetch-json";
+
+const PASSWORD_MIN_LENGTH = 8;
 
 export default function SignUp() {
   return (
@@ -19,10 +22,14 @@ function SignUpForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirect") || "/mindshift";
+  const intent = searchParams.get("intent"); // "trial" when arriving from a Start Trial button
+  const plan = searchParams.get("plan") === "yearly" ? "yearly" : "monthly";
+  const isTrial = intent === "trial";
   const supabase = useMemo(() => createClient(), []);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [passwordFocused, setPasswordFocused] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
@@ -38,16 +45,34 @@ function SignUpForm() {
       password,
       options: { data: { name } },
     });
-    setLoading(false);
     if (error) {
+      setLoading(false);
       setError(error.message ?? "Something went wrong. Please try again.");
       return;
     }
     // If "Confirm email" is enabled in Supabase, there's no session yet.
     if (!data.session) {
-      setNotice("Check your email to confirm your account, then sign in.");
+      setLoading(false);
+      setNotice(
+        isTrial
+          ? "Check your email to confirm your account, then sign in to start your trial."
+          : "Check your email to confirm your account, then sign in.",
+      );
       return;
     }
+    if (isTrial) {
+      try {
+        const checkoutData = await postJson<{ url: string }>("/api/billing/checkout", { plan });
+        window.location.href = checkoutData.url;
+        return;
+      } catch {
+        // Account was created either way — send them to the library where they can retry the trial.
+        router.push("/classes");
+        router.refresh();
+        return;
+      }
+    }
+    setLoading(false);
     router.push(redirectTo);
     router.refresh();
   }
@@ -55,10 +80,15 @@ function SignUpForm() {
   async function handleGoogleSignIn() {
     setError("");
     setGoogleLoading(true);
+    const params = new URLSearchParams({ redirect: redirectTo });
+    if (isTrial) {
+      params.set("intent", "trial");
+      params.set("plan", plan);
+    }
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(redirectTo)}`,
+        redirectTo: `${window.location.origin}/auth/callback?${params.toString()}`,
       },
     });
     if (error) {
@@ -69,14 +99,46 @@ function SignUpForm() {
 
   return (
     <PageShell>
-      <section className="flex min-h-[92vh] items-center justify-center bg-[var(--color-cream)] px-6 pt-24">
+      <section className="flex min-h-[92vh] items-center justify-center bg-[var(--color-cream)] px-6 pt-24 pb-16">
         <div className="w-full max-w-md">
           <h1 className="text-center font-serif text-3xl text-[var(--color-ink)] sm:text-4xl">
-            Start your <em className="italic">practice</em>
+            {isTrial ? (
+              <>
+                Start your <em className="italic">7-day trial</em>
+              </>
+            ) : (
+              <>
+                Start your <em className="italic">practice</em>
+              </>
+            )}
           </h1>
-          <p className="mt-2 text-center text-[var(--color-ink-soft)]">Create an account to save your logs, streaks, and check-ins.</p>
+          <p className="mt-2 text-center text-[var(--color-ink-soft)]">
+            {isTrial
+              ? "Create your account to begin. This is for the paid membership, not a free account."
+              : "Create a free account to save your logs, streaks, and check-ins."}
+          </p>
 
-          <div className="mt-9 rounded-[20px] border border-[var(--color-line)] bg-white p-8">
+          {isTrial && (
+            <div className="mt-6 rounded-[20px] border border-[var(--color-line)] bg-white p-5 text-sm text-[var(--color-ink-soft)]">
+              <p className="font-semibold text-[var(--color-ink)]">
+                {plan === "yearly" ? "Yearly plan: $169.99/year" : "Monthly plan: $16.99/month"}
+              </p>
+              <ul className="mt-2 space-y-1">
+                <li>• 7 days free, then {plan === "yearly" ? "$169.99/year" : "$16.99/month"}</li>
+                <li>• A card is required to start the trial</li>
+                <li>• Cancel anytime before the trial ends and you won&rsquo;t be charged</li>
+              </ul>
+              <p className="mt-3">
+                Just want to try a class first?{" "}
+                <Link href="/classes#free-1" className="font-semibold text-[var(--color-ink)] hover:underline">
+                  Start the free series
+                </Link>{" "}
+                instead, no account needed.
+              </p>
+            </div>
+          )}
+
+          <div className="mt-6 rounded-[20px] border border-[var(--color-line)] bg-white p-8">
             <button
               type="button"
               onClick={handleGoogleSignIn}
@@ -119,11 +181,20 @@ function SignUpForm() {
                 <input
                   type="password"
                   required
-                  minLength={8}
+                  minLength={PASSWORD_MIN_LENGTH}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  onFocus={() => setPasswordFocused(true)}
                   className="w-full rounded-xl border border-[var(--color-line)] bg-transparent px-4 py-2.5 text-sm text-[var(--color-ink)]"
                 />
+                {passwordFocused && (
+                  <p
+                    className="mt-1.5 text-xs"
+                    style={{ color: password.length >= PASSWORD_MIN_LENGTH ? "var(--color-terracotta)" : "var(--color-ink-soft)" }}
+                  >
+                    {password.length >= PASSWORD_MIN_LENGTH ? "✓" : "•"} At least {PASSWORD_MIN_LENGTH} characters
+                  </p>
+                )}
               </div>
               {error && <p className="text-sm text-[#a4453a]">{error}</p>}
               {notice && <p className="text-sm text-[var(--color-terracotta)]">{notice}</p>}
@@ -132,8 +203,19 @@ function SignUpForm() {
                 disabled={loading || googleLoading}
                 className="w-full rounded-full bg-[var(--color-ink)] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-white hover:opacity-90 disabled:opacity-60"
               >
-                {loading ? "Creating account..." : "Create account"}
+                {loading ? "Creating account..." : isTrial ? "Create account & continue" : "Create account"}
               </button>
+              <p className="text-center text-xs text-[var(--color-ink-soft)]">
+                By creating an account you agree to our{" "}
+                <Link href="/terms" className="underline hover:text-[var(--color-ink)]">
+                  Terms
+                </Link>{" "}
+                and{" "}
+                <Link href="/privacy" className="underline hover:text-[var(--color-ink)]">
+                  Privacy Policy
+                </Link>
+                .
+              </p>
             </form>
           </div>
 

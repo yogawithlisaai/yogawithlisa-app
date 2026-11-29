@@ -1,8 +1,6 @@
 "use client";
 
-import { useRef } from "react";
 import { PageShell } from "@/components/page-shell";
-import { SignInGate } from "@/components/sign-in-gate";
 import { MembershipSection } from "@/components/membership-section";
 import { MindShiftDashboard } from "@/features/mindshift/mindshift-dashboard";
 import { MindShiftPlaceholder } from "@/features/mindshift/mindshift-placeholder";
@@ -11,8 +9,7 @@ import { cormorant } from "@/features/mindshift/fonts";
 import styles from "@/features/mindshift/mindshift-brand.module.css";
 
 export default function MindShiftPage() {
-  const gateSentinelRef = useRef<HTMLDivElement>(null);
-  const { session, isMember } = useMembership();
+  const { isMember, isPending } = useMembership();
 
   return (
     <PageShell>
@@ -21,25 +18,17 @@ export default function MindShiftPage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--clay-ink)" }}>
             A little space in a loud world
           </p>
-          <h1 className="mt-3 text-4xl sm:text-5xl">MindShift</h1>
+          <h1 className="mt-3 text-4xl sm:text-5xl">MindShift AI</h1>
           <p className="mt-4 max-w-xl" style={{ color: "var(--muted)" }}>
             Explore a gentle rhythm of practice. Keep what feels useful, leave the rest.
           </p>
 
-          <div ref={gateSentinelRef} aria-hidden="true" />
-
-          <SignInGate
-            sentinelRef={gateSentinelRef}
-            headline="Track your practice"
-            copy="Create a free account to log sessions and chat with your practice companion."
-          >
-            <div className="mt-12">
-              {session && isMember ? <MindShiftDashboard /> : !session ? <MindShiftPlaceholder /> : null}
-            </div>
-          </SignInGate>
+          <div className="mt-12">
+            {isPending ? null : isMember ? <MindShiftDashboard /> : <MindShiftPlaceholder />}
+          </div>
         </div>
       </section>
-      {session && !isMember && <MembershipSection />}
+      {!isPending && !isMember && <MembershipSection />}
     </PageShell>
   );
 }

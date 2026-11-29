@@ -30,6 +30,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <head>
+        {process.env.NEXT_PUBLIC_R2_PUBLIC_BASE_URL && (
+          <link rel="preconnect" href={process.env.NEXT_PUBLIC_R2_PUBLIC_BASE_URL} crossOrigin="anonymous" />
+        )}
         <link
           rel="icon"
           type="image/png"

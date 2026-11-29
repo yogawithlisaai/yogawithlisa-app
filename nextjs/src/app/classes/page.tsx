@@ -1,12 +1,12 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { PageShell } from "@/components/page-shell";
-import { SignInGate } from "@/components/sign-in-gate";
 import { MembershipSection } from "@/components/membership-section";
 import { ClassPlayer } from "@/components/class-player";
 import { useMembership } from "@/lib/use-membership";
+import { useStartTrial } from "@/lib/use-start-trial";
 import type { PublicClassVideo } from "@/lib/classes-client";
 
 const levels = ["All Levels", "Beginner", "Intermediate", "Advanced"];
@@ -22,6 +22,8 @@ function scrollToMembership() {
 }
 
 function ClassCard({ v, className = "" }: { v: PublicClassVideo; className?: string }) {
+  const [ended, setEnded] = useState(false);
+
   return (
     <div
       id={v.id}
@@ -30,11 +32,32 @@ function ClassCard({ v, className = "" }: { v: PublicClassVideo; className?: str
       <div
         className={
           v.format === "vertical"
-            ? "mx-auto aspect-[9/16] max-w-[220px] bg-[var(--color-dark-card)]"
-            : "aspect-video bg-[var(--color-dark-card)]"
+            ? "relative mx-auto aspect-[9/16] max-w-[220px] bg-[var(--color-dark-card)]"
+            : "relative aspect-video bg-[var(--color-dark-card)]"
         }
       >
-        <ClassPlayer v={v} onLocked={scrollToMembership} />
+        <ClassPlayer v={v} onLocked={scrollToMembership} onEnded={v.featured ? () => setEnded(true) : undefined} />
+        {ended && v.featured && (
+          <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-black/85 p-5 text-center">
+            <p className="font-serif text-lg text-white">Nice practice.</p>
+            <p className="text-xs text-white/70">
+              Create a free account to save your streak and keep going with the series.
+            </p>
+            <a
+              href="/sign-up?redirect=%2Fclasses"
+              className="rounded-full bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-[var(--color-ink)] hover:opacity-90"
+            >
+              Create a free account
+            </a>
+            <button
+              type="button"
+              onClick={() => setEnded(false)}
+              className="text-xs text-white/50 underline hover:text-white/80"
+            >
+              Keep watching
+            </button>
+          </div>
+        )}
       </div>
       <div className="p-4 sm:p-6">
         <div className="mb-2 flex flex-wrap gap-1 sm:mb-3 sm:gap-1.5">
@@ -64,26 +87,42 @@ export default function Classes() {
   const [level, setLevel] = useState("All");
   const [style, setStyle] = useState("All");
   const [duration, setDuration] = useState(durations[0]);
-  const gateSentinelRef = useRef<HTMLDivElement>(null);
-  const { isMember } = useMembership();
+  const { session, isMember } = useMembership();
+  const { start } = useStartTrial();
+  const triggeredTrial = useRef(false);
 
-  const { data } = useQuery({
+  // After a trial sign-up (email or Google), the account exists but checkout hasn't run yet —
+  // kick it off once the session is confirmed, instead of leaving the visitor on a bare page.
+  useEffect(() => {
+    if (triggeredTrial.current || !session) return;
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get("start_trial");
+    if (plan === "monthly" || plan === "yearly") {
+      triggeredTrial.current = true;
+      start(plan);
+    }
+  }, [session, start]);
+
+  const { data, isLoading } = useQuery({
     queryKey: ["classes"],
     queryFn: async () => (await fetch("/api/classes")).json() as Promise<{ classes: PublicClassVideo[] }>,
   });
   const allVideos = data?.classes ?? [];
   const featured = allVideos.filter((v) => v.featured);
-  const styles = Array.from(new Set(allVideos.map((v) => v.style).filter(Boolean)));
+  // The library grid below shows everything else; the featured free series already has its own
+  // section above, so it isn't repeated here.
+  const libraryVideos = allVideos.filter((v) => !v.featured);
+  const styles = Array.from(new Set(libraryVideos.map((v) => v.style).filter(Boolean)));
 
   const filtered = useMemo(() => {
-    return allVideos.filter((v) => {
+    return libraryVideos.filter((v) => {
       if (level !== "All" && v.level !== level) return false;
       if (style !== "All" && v.style !== style) return false;
       if (duration.min && v.durationMinutes < duration.min) return false;
       if (!duration.min && v.durationMinutes > duration.max) return false;
       return true;
     });
-  }, [allVideos, level, style, duration]);
+  }, [libraryVideos, level, style, duration]);
 
   return (
     <PageShell>
@@ -120,66 +159,59 @@ export default function Classes() {
         </div>
       </section>
 
-      <div ref={gateSentinelRef} aria-hidden="true" />
-
-      <SignInGate
-        sentinelRef={gateSentinelRef}
-        headline="Keep practicing with us"
-        copy="Create a free account to unlock the full class library."
-      >
-        {/* Filters */}
-        <section className="bg-white px-5 pb-8 pt-14 sm:px-6">
-          <div className="mx-auto max-w-[1200px]">
-            <div className="flex flex-wrap gap-3">
-              <select
-                value={level}
-                onChange={(e) => setLevel(e.target.value)}
-                className="rounded-full border border-[var(--color-line)] bg-transparent px-5 py-2.5 text-sm text-[var(--color-ink)]"
-              >
-                <option value="All">All Levels</option>
-                {levels.slice(1).map((l) => (
-                  <option key={l} value={l}>{l}</option>
-                ))}
-              </select>
-              <select
-                value={style}
-                onChange={(e) => setStyle(e.target.value)}
-                className="rounded-full border border-[var(--color-line)] bg-transparent px-5 py-2.5 text-sm text-[var(--color-ink)]"
-              >
-                <option value="All">All Styles</option>
-                {styles.map((s) => (
-                  <option key={s} value={s}>{s}</option>
-                ))}
-              </select>
-              <select
-                value={duration.label}
-                onChange={(e) => setDuration(durations.find((d) => d.label === e.target.value)!)}
-                className="rounded-full border border-[var(--color-line)] bg-transparent px-5 py-2.5 text-sm text-[var(--color-ink)]"
-              >
-                {durations.map((d) => (
-                  <option key={d.label} value={d.label}>{d.label}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-        </section>
-
-        {/* Grid */}
-        <section className="bg-white px-5 pb-24 sm:px-6">
-          <div className="mx-auto max-w-[1200px]">
-            <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
-              {filtered.map((v) => (
-                <ClassCard key={v.id} v={v} />
+      {/* Filters — browsing the library never requires an account; locked classes show a
+          preview and prompt to join only when a visitor actually presses play on them. */}
+      <section className="bg-white px-5 pb-8 pt-14 sm:px-6">
+        <div className="mx-auto max-w-[1200px]">
+          <div className="flex flex-wrap gap-3">
+            <select
+              value={level}
+              onChange={(e) => setLevel(e.target.value)}
+              className="rounded-full border border-[var(--color-line)] bg-transparent px-5 py-2.5 text-sm text-[var(--color-ink)]"
+            >
+              <option value="All">All Levels</option>
+              {levels.slice(1).map((l) => (
+                <option key={l} value={l}>{l}</option>
               ))}
-            </div>
-            {filtered.length === 0 && (
-              <p className="py-16 text-center text-[var(--color-ink-soft)]">No classes match those filters yet.</p>
-            )}
+            </select>
+            <select
+              value={style}
+              onChange={(e) => setStyle(e.target.value)}
+              className="rounded-full border border-[var(--color-line)] bg-transparent px-5 py-2.5 text-sm text-[var(--color-ink)]"
+            >
+              <option value="All">All Styles</option>
+              {styles.map((s) => (
+                <option key={s} value={s}>{s}</option>
+              ))}
+            </select>
+            <select
+              value={duration.label}
+              onChange={(e) => setDuration(durations.find((d) => d.label === e.target.value)!)}
+              className="rounded-full border border-[var(--color-line)] bg-transparent px-5 py-2.5 text-sm text-[var(--color-ink)]"
+            >
+              {durations.map((d) => (
+                <option key={d.label} value={d.label}>{d.label}</option>
+              ))}
+            </select>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {!isMember && <MembershipSection />}
-      </SignInGate>
+      {/* Grid */}
+      <section className="bg-white px-5 pb-24 sm:px-6">
+        <div className="mx-auto max-w-[1200px]">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
+            {filtered.map((v) => (
+              <ClassCard key={v.id} v={v} />
+            ))}
+          </div>
+          {!isLoading && filtered.length === 0 && (
+            <p className="py-16 text-center text-[var(--color-ink-soft)]">No classes match those filters yet.</p>
+          )}
+        </div>
+      </section>
+
+      {!isMember && <MembershipSection />}
     </PageShell>
   );
 }

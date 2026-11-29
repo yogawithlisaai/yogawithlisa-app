@@ -12,7 +12,10 @@ function sanitizeRedirect(value: string | null): string {
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const redirectTo = sanitizeRedirect(searchParams.get("redirect"));
+  const intent = searchParams.get("intent");
+  const plan = searchParams.get("plan") === "yearly" ? "yearly" : "monthly";
+  const redirectTo =
+    intent === "trial" ? `/classes?start_trial=${plan}` : sanitizeRedirect(searchParams.get("redirect"));
   const providerError = searchParams.get("error_description") || searchParams.get("error");
 
   const signInWithError = () => {
