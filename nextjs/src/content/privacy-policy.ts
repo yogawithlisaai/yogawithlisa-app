@@ -49,7 +49,7 @@ export const privacyPolicySections: PrivacyPolicySection[] = [
       p("This policy applies to information we collect when you use:"),
       list([
         "Our marketing website at yogawithlisa.ai;",
-        "Our member platform at app.yogawithlisa.ai, which includes the on-demand class library, the recipe library, and the MindShift practice journal;",
+        "Our member platform at classes.yogawithlisarose.com, which includes the on-demand class library, the recipe library, and the MindShift practice journal;",
         "Our in-person and private session bookings, corporate wellness programs, and student wellness programs; or",
         'Any other interaction with us described below (collectively, the "Site" and "Services").',
       ]),

@@ -1,4 +1,4 @@
-const SITE_URL = "https://app.yogawithlisa.ai";
+const SITE_URL = "https://classes.yogawithlisarose.com";
 
 /**
  * One-time welcome email, sent after a new user confirms their account.
