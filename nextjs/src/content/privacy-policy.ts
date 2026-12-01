@@ -1,7 +1,7 @@
 /**
  * Single source of truth for the /privacy page's copy. Update the policy by editing
  * this file only — nothing else references the text directly. The canonical version
- * of this policy lives at https://www.yogawithlisa.ai/privacy.html; keep the two in sync.
+ * of this policy lives at https://www.yogawithlisarose.com/privacy.html; keep the two in sync.
  */
 
 export const privacyPolicyLastUpdated = "September 20, 2026";
@@ -48,7 +48,7 @@ export const privacyPolicySections: PrivacyPolicySection[] = [
     blocks: [
       p("This policy applies to information we collect when you use:"),
       list([
-        "Our marketing website at yogawithlisa.ai;",
+        "Our marketing website at yogawithlisarose.com;",
         "Our member platform at classes.yogawithlisarose.com, which includes the on-demand class library, the recipe library, and the MindShift practice journal;",
         "Our in-person and private session bookings, corporate wellness programs, and student wellness programs; or",
         'Any other interaction with us described below (collectively, the "Site" and "Services").',
@@ -317,7 +317,7 @@ export const privacyPolicySections: PrivacyPolicySection[] = [
       p("For any questions, or to request further information regarding this Policy, please contact us at:"),
       p("Yoga with Lisa Rose by Lisa Eshun-Wilson & Associates, LLC"),
       p("Email: contact@yogawithlisa.ai"),
-      p("Website: yogawithlisa.ai"),
+      p("Website: yogawithlisarose.com"),
     ],
   },
 ];
