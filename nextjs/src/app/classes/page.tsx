@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { PageShell } from "@/components/page-shell";
 import { MembershipSection } from "@/components/membership-section";
 import { ClassPlayer } from "@/components/class-player";
+import { FreeSeriesEmailCapture } from "@/components/free-series-email-capture";
 import { useMembership } from "@/lib/use-membership";
 import { useStartTrial } from "@/lib/use-start-trial";
 import type { PublicClassVideo } from "@/lib/classes-client";
@@ -17,11 +18,15 @@ const durations = [
   { label: "30+ min", max: Infinity, min: 30 },
 ] as { label: string; max: number; min?: number }[];
 
-function scrollToMembership() {
-  document.getElementById("membership")?.scrollIntoView({ behavior: "smooth" });
-}
-
-function ClassCard({ v, className = "" }: { v: PublicClassVideo; className?: string }) {
+function ClassCard({
+  v,
+  className = "",
+  onLocked,
+}: {
+  v: PublicClassVideo;
+  className?: string;
+  onLocked: (title: string) => void;
+}) {
   const [ended, setEnded] = useState(false);
 
   return (
@@ -36,7 +41,7 @@ function ClassCard({ v, className = "" }: { v: PublicClassVideo; className?: str
             : "relative aspect-video bg-[var(--color-dark-card)]"
         }
       >
-        <ClassPlayer v={v} onLocked={scrollToMembership} onEnded={v.featured ? () => setEnded(true) : undefined} />
+        <ClassPlayer v={v} onLocked={() => onLocked(v.title)} onEnded={v.featured ? () => setEnded(true) : undefined} />
         {ended && v.featured && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-black/85 p-5 text-center">
             <p className="font-serif text-lg text-white">Nice practice.</p>
@@ -83,13 +88,35 @@ function ClassCard({ v, className = "" }: { v: PublicClassVideo; className?: str
   );
 }
 
+function ClassCardSkeleton({ vertical = false }: { vertical?: boolean }) {
+  return (
+    <div
+      className={`animate-pulse overflow-hidden rounded-[20px] border border-[var(--color-line-dark)] bg-[var(--color-dark-card)] ${
+        vertical ? "w-[70%] flex-shrink-0 sm:w-auto sm:flex-shrink" : ""
+      }`}
+    >
+      <div className={vertical ? "mx-auto aspect-[9/16] max-w-[220px] bg-white/5" : "aspect-video bg-white/5"} />
+      <div className="space-y-2 p-4 sm:p-6">
+        <div className="h-3 w-24 rounded-full bg-white/10" />
+        <div className="h-4 w-3/4 rounded-full bg-white/10" />
+      </div>
+    </div>
+  );
+}
+
 export default function Classes() {
   const [level, setLevel] = useState("All");
   const [style, setStyle] = useState("All");
   const [duration, setDuration] = useState(durations[0]);
+  const [lockedClassTitle, setLockedClassTitle] = useState<string | null>(null);
   const { session, isMember } = useMembership();
   const { start } = useStartTrial();
   const triggeredTrial = useRef(false);
+
+  function handleLocked(title: string) {
+    setLockedClassTitle(title);
+    document.getElementById("membership")?.scrollIntoView({ behavior: "smooth" });
+  }
 
   // After a trial sign-up (email or Google), the account exists but checkout hasn't run yet —
   // kick it off once the session is confirmed, instead of leaving the visitor on a bare page.
@@ -147,14 +174,18 @@ export default function Classes() {
             <h2 className="font-serif text-2xl text-[var(--color-ink)]">Grounded Mornings: Free Series</h2>
             <p className="text-sm text-[var(--color-ink-soft)]">Vertical format · Free forever</p>
           </div>
+          <FreeSeriesEmailCapture />
           <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0">
-            {featured.map((v) => (
-              <ClassCard
-                key={v.id}
-                v={v}
-                className="w-[70%] flex-shrink-0 snap-center sm:w-auto sm:flex-shrink"
-              />
-            ))}
+            {isLoading
+              ? Array.from({ length: 3 }).map((_, i) => <ClassCardSkeleton key={i} vertical />)
+              : featured.map((v) => (
+                  <ClassCard
+                    key={v.id}
+                    v={v}
+                    className="w-[70%] flex-shrink-0 snap-center sm:w-auto sm:flex-shrink"
+                    onLocked={handleLocked}
+                  />
+                ))}
           </div>
         </div>
       </section>
@@ -201,9 +232,9 @@ export default function Classes() {
       <section className="bg-white px-5 pb-24 sm:px-6">
         <div className="mx-auto max-w-[1200px]">
           <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
-            {filtered.map((v) => (
-              <ClassCard key={v.id} v={v} />
-            ))}
+            {isLoading
+              ? Array.from({ length: 6 }).map((_, i) => <ClassCardSkeleton key={i} />)
+              : filtered.map((v) => <ClassCard key={v.id} v={v} onLocked={handleLocked} />)}
           </div>
           {!isLoading && filtered.length === 0 && (
             <p className="py-16 text-center text-[var(--color-ink-soft)]">No classes match those filters yet.</p>
@@ -211,7 +242,7 @@ export default function Classes() {
         </div>
       </section>
 
-      {!isMember && <MembershipSection />}
+      {!isMember && <MembershipSection lockedClassTitle={lockedClassTitle} />}
     </PageShell>
   );
 }

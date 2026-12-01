@@ -118,25 +118,23 @@ function SignUpForm() {
               : "Create a free account to save your logs, streaks, and check-ins."}
           </p>
 
-          {isTrial && (
-            <div className="mt-6 rounded-[20px] border border-[var(--color-line)] bg-white p-5 text-sm text-[var(--color-ink-soft)]">
-              <p className="font-semibold text-[var(--color-ink)]">
-                {plan === "yearly" ? "Yearly plan: $169.99/year" : "Monthly plan: $16.99/month"}
-              </p>
-              <ul className="mt-2 space-y-1">
-                <li>• 7 days free, then {plan === "yearly" ? "$169.99/year" : "$16.99/month"}</li>
-                <li>• A card is required to start the trial</li>
-                <li>• Cancel anytime before the trial ends and you won&rsquo;t be charged</li>
-              </ul>
-              <p className="mt-3">
-                Just want to try a class first?{" "}
-                <Link href="/classes#free-1" className="font-semibold text-[var(--color-ink)] hover:underline">
-                  Start the free series
-                </Link>{" "}
-                instead, no account needed.
-              </p>
-            </div>
-          )}
+          <div className="mt-6 rounded-[20px] border border-[var(--color-line)] bg-white p-5 text-sm text-[var(--color-ink-soft)]">
+            <p className="font-semibold text-[var(--color-ink)]">
+              {plan === "yearly" ? "Yearly plan: $169.99/year" : "Monthly plan: $16.99/month"}
+            </p>
+            <ul className="mt-2 space-y-1">
+              <li>• 7 days free, then {plan === "yearly" ? "$169.99/year" : "$16.99/month"}</li>
+              <li>• A card is required to start the trial</li>
+              <li>• Cancel anytime before the trial ends and you won&rsquo;t be charged</li>
+            </ul>
+            <p className="mt-3">
+              Just want to try a class first?{" "}
+              <Link href="/classes#free-1" className="font-semibold text-[var(--color-ink)] hover:underline">
+                Start the free series
+              </Link>{" "}
+              instead, no account needed.
+            </p>
+          </div>
 
           <div className="mt-6 rounded-[20px] border border-[var(--color-line)] bg-white p-8">
             <button

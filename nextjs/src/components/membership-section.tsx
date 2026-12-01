@@ -16,13 +16,18 @@ const PERKS = [
  * recipes), and linked to from locked-content taps. id="membership" so callers can
  * scrollIntoView() it.
  */
-export function MembershipSection() {
+export function MembershipSection({ lockedClassTitle }: { lockedClassTitle?: string | null }) {
   const [plan, setPlan] = useState<"monthly" | "yearly">("monthly");
   const { start, isPending, isError } = useStartTrial();
 
   return (
     <section id="membership" className="scroll-mt-24 bg-[var(--color-cream)] px-5 py-20 sm:px-6">
       <div className="mx-auto max-w-3xl rounded-[2.5rem] bg-[var(--color-dark)] px-8 py-14 text-center sm:py-16">
+        {lockedClassTitle && (
+          <p className="mx-auto mb-6 max-w-sm rounded-full bg-white/10 px-5 py-2.5 text-sm text-white">
+            &ldquo;{lockedClassTitle}&rdquo; is part of the membership. Start your 7-day free trial to watch it.
+          </p>
+        )}
         <p className="text-xs font-semibold uppercase tracking-widest text-white/60">Want more?</p>
         <h2 className="mt-3 font-serif text-3xl text-white sm:text-4xl">Join Yoga with Lisa Rose</h2>
 

@@ -8,7 +8,7 @@ export function MindShiftPlaceholder() {
       <div className="overflow-hidden rounded-[20px]" style={{ border: "1px solid var(--hairline)" }}>
         <img
           src="/images/card-mindshift-default.jpg"
-          alt="MindShift AI check-in screen showing a current streak and a gentle prompt to begin practice"
+          alt="Lisa meditating on an outdoor deck"
           className="aspect-[16/10] w-full object-cover"
         />
       </div>
