@@ -6,6 +6,7 @@ import { useSession } from "@/lib/use-session";
 
 export function Nav({ overDark = false }: { overDark?: boolean }) {
   const [scrolled, setScrolled] = useState(!overDark);
+  const [menuOpen, setMenuOpen] = useState(false);
   const { session, supabase } = useSession();
 
   useEffect(() => {
@@ -37,7 +38,7 @@ export function Nav({ overDark = false }: { overDark?: boolean }) {
         {session ? (
           <Link
             href="/"
-            className="font-serif text-2xl italic lowercase tracking-wide transition-colors sm:text-3xl"
+            className="whitespace-nowrap font-serif text-lg italic lowercase tracking-wide transition-colors sm:text-3xl"
             style={{ color: dark ? "var(--color-white)" : "var(--color-ink)" }}
           >
             yoga with lisa rose
@@ -45,17 +46,17 @@ export function Nav({ overDark = false }: { overDark?: boolean }) {
         ) : (
           <a
             href="https://yogawithlisarose.com"
-            className="font-serif text-2xl italic lowercase tracking-wide transition-colors sm:text-3xl"
+            className="whitespace-nowrap font-serif text-lg italic lowercase tracking-wide transition-colors sm:text-3xl"
             style={{ color: dark ? "var(--color-white)" : "var(--color-ink)" }}
           >
             yoga with lisa rose
           </a>
         )}
 
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4 sm:gap-6">
           <Link
             href="/pricing"
-            className="text-xs font-semibold uppercase tracking-widest transition-colors"
+            className="hidden text-xs font-semibold uppercase tracking-widest transition-colors sm:inline-block"
             style={{ color: dark ? "var(--color-white)" : "var(--color-ink)" }}
           >
             Pricing
@@ -63,7 +64,7 @@ export function Nav({ overDark = false }: { overDark?: boolean }) {
           {session ? (
             <button
               onClick={handleSignOut}
-              className="text-xs font-semibold uppercase tracking-widest transition-colors"
+              className="whitespace-nowrap text-xs font-semibold uppercase tracking-widest transition-colors"
               style={{ color: dark ? "var(--color-white)" : "var(--color-ink)" }}
             >
               Sign out
@@ -71,14 +72,41 @@ export function Nav({ overDark = false }: { overDark?: boolean }) {
           ) : (
             <Link
               href="/sign-in"
-              className="text-xs font-semibold uppercase tracking-widest transition-colors"
+              className="whitespace-nowrap text-xs font-semibold uppercase tracking-widest transition-colors"
               style={{ color: dark ? "var(--color-white)" : "var(--color-ink)" }}
             >
               Sign in
             </Link>
           )}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label="Menu"
+            aria-expanded={menuOpen}
+            className="flex items-center justify-center sm:hidden"
+            style={{ color: dark ? "var(--color-white)" : "var(--color-ink)" }}
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <line x1="2" y1="5" x2="18" y2="5" />
+              <line x1="2" y1="10" x2="18" y2="10" />
+              <line x1="2" y1="15" x2="18" y2="15" />
+            </svg>
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <div className="border-t sm:hidden" style={{ borderColor: "var(--color-line)", backgroundColor: "var(--color-taupe)" }}>
+          <Link
+            href="/pricing"
+            onClick={() => setMenuOpen(false)}
+            className="block px-5 py-3 text-xs font-semibold uppercase tracking-widest"
+            style={{ color: "var(--color-ink)" }}
+          >
+            Pricing
+          </Link>
+        </div>
+      )}
     </header>
   );
 }

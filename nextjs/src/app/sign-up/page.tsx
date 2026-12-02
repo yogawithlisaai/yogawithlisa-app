@@ -10,6 +10,37 @@ import { postJson } from "@/lib/fetch-json";
 
 const PASSWORD_MIN_LENGTH = 8;
 
+const passwordRules = [
+  { key: "length", label: `At least ${PASSWORD_MIN_LENGTH} characters`, test: (pw: string) => pw.length >= PASSWORD_MIN_LENGTH },
+  { key: "letter", label: "One letter", test: (pw: string) => /[a-zA-Z]/.test(pw) },
+  { key: "digit", label: "One number", test: (pw: string) => /[0-9]/.test(pw) },
+];
+
+/** Never show Supabase's raw error text — map known auth error codes to short, friendly copy. */
+function authErrorMessage(code: string | undefined): string {
+  switch (code) {
+    case "email_exists":
+    case "user_already_exists":
+    case "identity_already_exists":
+      return "That email already has an account.";
+    case "weak_password":
+      return `Password must be at least ${PASSWORD_MIN_LENGTH} characters and include both letters and numbers.`;
+    case "email_address_invalid":
+    case "validation_failed":
+      return "That doesn't look like a valid email address.";
+    case "over_email_send_rate_limit":
+    case "over_request_rate_limit":
+      return "Too many attempts. Please wait a moment and try again.";
+    case "signup_disabled":
+    case "email_provider_disabled":
+      return "Sign-ups are temporarily unavailable. Please try again later.";
+    case "captcha_failed":
+      return "Verification failed. Please refresh the page and try again.";
+    default:
+      return "Something went wrong. Please try again.";
+  }
+}
+
 export default function SignUp() {
   return (
     <Suspense>
@@ -30,14 +61,15 @@ function SignUpForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordFocused, setPasswordFocused] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<{ message: string; code?: string } | null>(null);
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const passwordValid = passwordRules.every((rule) => rule.test(password));
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setError("");
+    setError(null);
     setNotice("");
     setLoading(true);
     const { data, error } = await supabase.auth.signUp({
@@ -47,7 +79,7 @@ function SignUpForm() {
     });
     if (error) {
       setLoading(false);
-      setError(error.message ?? "Something went wrong. Please try again.");
+      setError({ message: authErrorMessage(error.code), code: error.code });
       return;
     }
     // If "Confirm email" is enabled in Supabase, there's no session yet.
@@ -78,7 +110,7 @@ function SignUpForm() {
   }
 
   async function handleGoogleSignIn() {
-    setError("");
+    setError(null);
     setGoogleLoading(true);
     const params = new URLSearchParams({ redirect: redirectTo });
     if (isTrial) {
@@ -93,7 +125,7 @@ function SignUpForm() {
     });
     if (error) {
       setGoogleLoading(false);
-      setError(error.message ?? "Something went wrong. Please try again.");
+      setError({ message: authErrorMessage(error.code), code: error.code });
     }
   }
 
@@ -186,19 +218,40 @@ function SignUpForm() {
                   className="w-full rounded-xl border border-[var(--color-line)] bg-transparent px-4 py-2.5 text-sm text-[var(--color-ink)]"
                 />
                 {passwordFocused && (
-                  <p
-                    className="mt-1.5 text-xs"
-                    style={{ color: password.length >= PASSWORD_MIN_LENGTH ? "var(--color-terracotta)" : "var(--color-ink-soft)" }}
-                  >
-                    {password.length >= PASSWORD_MIN_LENGTH ? "✓" : "•"} At least {PASSWORD_MIN_LENGTH} characters
-                  </p>
+                  <ul className="mt-1.5 space-y-1 text-xs">
+                    {passwordRules.map((rule) => {
+                      const met = rule.test(password);
+                      return (
+                        <li key={rule.key} style={{ color: met ? "var(--color-terracotta)" : "var(--color-ink-soft)" }}>
+                          {met ? "✓" : "•"} {rule.label}
+                        </li>
+                      );
+                    })}
+                  </ul>
                 )}
               </div>
-              {error && <p className="text-sm text-[#a4453a]">{error}</p>}
+              {error && (
+                <p className="text-sm text-[#a4453a]">
+                  {error.message}
+                  {(error.code === "email_exists" ||
+                    error.code === "user_already_exists" ||
+                    error.code === "identity_already_exists") && (
+                    <>
+                      {" "}
+                      <Link
+                        href={`/sign-in?redirect=${encodeURIComponent(redirectTo)}`}
+                        className="font-semibold underline"
+                      >
+                        Sign in instead?
+                      </Link>
+                    </>
+                  )}
+                </p>
+              )}
               {notice && <p className="text-sm text-[var(--color-terracotta)]">{notice}</p>}
               <button
                 type="submit"
-                disabled={loading || googleLoading}
+                disabled={loading || googleLoading || !passwordValid}
                 className="w-full rounded-full bg-[var(--color-ink)] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-white hover:opacity-90 disabled:opacity-60"
               >
                 {loading ? "Creating account..." : isTrial ? "Create account & continue" : "Create account"}
