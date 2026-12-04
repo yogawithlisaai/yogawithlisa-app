@@ -1,34 +1,25 @@
-"use client";
-
 import { PageShell } from "@/components/page-shell";
-import { MembershipSection } from "@/components/membership-section";
-import { MindShiftDashboard } from "@/features/mindshift/mindshift-dashboard";
-import { MindShiftPlaceholder } from "@/features/mindshift/mindshift-placeholder";
-import { useMembership } from "@/lib/use-membership";
-import { cormorant } from "@/features/mindshift/fonts";
-import styles from "@/features/mindshift/mindshift-brand.module.css";
+import { MindShiftWaitlistEmailCapture } from "@/components/mindshift-waitlist-email-capture";
 
 export default function MindShiftPage() {
-  const { isMember, isPending } = useMembership();
-
   return (
     <PageShell>
-      <section className={`${styles.scope} ${cormorant.variable} px-5 pb-16 pt-32 sm:px-6 sm:pt-36`}>
-        <div className="mx-auto max-w-[1120px]">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: "var(--clay-ink)" }}>
-            A little space in a loud world
+      <section className="flex min-h-[70vh] items-center bg-[var(--color-cream)] px-5 pb-16 pt-32 sm:px-6 sm:pt-36">
+        <div className="mx-auto max-w-xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)]">
+            Coming soon
           </p>
-          <h1 className="mt-3 text-4xl sm:text-5xl">MindShift AI</h1>
-          <p className="mt-4 max-w-xl" style={{ color: "var(--muted)" }}>
-            Explore a gentle rhythm of practice. Keep what feels useful, leave the rest.
+          <h1 className="mt-3 font-serif text-4xl text-[var(--color-ink)] sm:text-5xl">MindShift AI</h1>
+          <p className="mx-auto mt-4 max-w-md text-[var(--color-ink-soft)]">
+            MindShift is moving into the Yoga with Lisa Rose app: log your practice in a tap, watch your streak
+            build, and get a short, personalized check-in. It&rsquo;s coming soon — join the waitlist and
+            we&rsquo;ll let you know the moment it&rsquo;s ready.
           </p>
-
-          <div className="mt-12">
-            {isPending ? null : isMember ? <MindShiftDashboard /> : <MindShiftPlaceholder />}
+          <div className="mt-8 flex justify-center">
+            <MindShiftWaitlistEmailCapture />
           </div>
         </div>
       </section>
-      {!isPending && !isMember && <MembershipSection />}
     </PageShell>
   );
 }

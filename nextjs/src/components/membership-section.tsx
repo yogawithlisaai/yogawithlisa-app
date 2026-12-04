@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useStartTrial } from "@/lib/use-start-trial";
 
 const PERKS = [
-  "Full access to MindShift AI",
+  "Early access to the MindShift app (coming soon)",
   "Our full on-demand library",
   "New videos every month",
   "Meditation & mindfulness series",

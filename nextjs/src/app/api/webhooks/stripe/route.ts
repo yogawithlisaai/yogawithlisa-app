@@ -1,40 +1,18 @@
 import Stripe from "stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getStripe } from "@/lib/stripe";
+import { upsertFromSubscription, provisionSubscriberFromCheckoutSession } from "@/lib/billing/provision";
 
 export const dynamic = "force-dynamic";
 
 /**
- * Stripe → public.subscriptions. Every subscription this app creates carries
- * subscription_data.metadata.user_id (set in /api/billing/checkout), so update/delete events
- * are self-sufficient — no prior-row lookup needed. Writes via createAdminClient() (bypasses
- * RLS), same pattern as src/app/api/webhooks/auth-confirmed/route.ts.
+ * Stripe → public.subscriptions. A subscription created for a signed-in visitor already carries
+ * subscription_data.metadata.user_id (set in /api/billing/checkout). A subscription from the
+ * card-first, signed-out flow has no user_id yet at checkout time — provisionSubscriberFromCheckoutSession
+ * creates/links the account and backfills that metadata, so this is reliable even if the
+ * visitor closes the tab before /welcome loads. Writes via createAdminClient() (bypasses RLS),
+ * same pattern as src/app/api/webhooks/auth-confirmed/route.ts.
  */
-
-async function upsertFromSubscription(sub: Stripe.Subscription) {
-  const userId = sub.metadata.user_id;
-  if (!userId) return; // not one of ours (shouldn't happen, but never guess a user_id)
-
-  const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
-  const priceId = sub.items.data[0]?.price.id ?? null;
-  const periodEnd = sub.items.data[0]?.current_period_end;
-
-  await createAdminClient()
-    .from("subscriptions")
-    .upsert(
-      {
-        user_id: userId,
-        stripe_customer_id: customerId,
-        stripe_subscription_id: sub.id,
-        status: sub.status,
-        price_id: priceId,
-        current_period_end: periodEnd ? new Date(periodEnd * 1000).toISOString() : null,
-        cancel_at_period_end: sub.cancel_at_period_end,
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: "user_id" },
-    );
-}
 
 export async function POST(req: Request) {
   const signature = req.headers.get("stripe-signature");
@@ -54,12 +32,17 @@ export async function POST(req: Request) {
       if (session.mode !== "subscription" || !session.subscription) break;
       const subId = typeof session.subscription === "string" ? session.subscription : session.subscription.id;
       const sub = await getStripe().subscriptions.retrieve(subId);
-      await upsertFromSubscription(sub);
+      if (sub.metadata.user_id) {
+        await upsertFromSubscription(sub, sub.metadata.user_id);
+      } else {
+        await provisionSubscriberFromCheckoutSession(session.id);
+      }
       break;
     }
     case "customer.subscription.updated":
     case "customer.subscription.deleted": {
-      await upsertFromSubscription(event.data.object as Stripe.Subscription);
+      const sub = event.data.object as Stripe.Subscription;
+      if (sub.metadata.user_id) await upsertFromSubscription(sub, sub.metadata.user_id);
       break;
     }
     case "invoice.payment_failed": {

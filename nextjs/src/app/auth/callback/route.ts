@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 /** Only allow same-site relative paths, so ?redirect= can't be used for an open redirect. */
 function sanitizeRedirect(value: string | null): string {
   if (!value || !value.startsWith("/") || value.startsWith("//")) {
-    return "/mindshift";
+    return "/classes#free-1";
   }
   return value;
 }

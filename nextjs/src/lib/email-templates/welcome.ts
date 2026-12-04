@@ -47,10 +47,6 @@ export function buildWelcomeEmail(firstName: string) {
                   <li>Blog posts on movement, breath, and the science of feeling good</li>
                 </ul>
 
-                <p style="margin:0 0 32px; font-size:15px; line-height:1.7; color:rgba(17,17,17,0.72);">
-                  Thank you for testing MindShift. MindShift is your practice companion. Tell it how you're feeling or what you practiced, and it keeps track of your streaks and suggests classes that fit your day. Over time, we're working on connecting tools like Oura Ring and Apple Health, so MindShift can help you shape a yoga practice that complements your sleep, energy, and everything else you've got going on. Your feedback as an early tester shapes what we build next, so just hit reply anytime.
-                </p>
-
                 <table role="presentation" cellpadding="0" cellspacing="0">
                   <tr>
                     <td style="border-radius:999px; background-color:#1a1a1a;">

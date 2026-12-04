@@ -80,8 +80,8 @@ export default function Home() {
             Full access from <em className="italic">$16.99/month</em>
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-[var(--color-ink-soft)]">
-            The full class library, new classes monthly, MindShift AI check-ins, member recipes,
-            and in-person perks. Start with a 7-day free trial.
+            The full class library, new classes monthly, member recipes, early access to the
+            MindShift app, and in-person perks. Start with a 7-day free trial.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
@@ -143,7 +143,7 @@ export default function Home() {
             {[
               { href: "/classes", title: "Classes", desc: "On-demand video library by duration, level, and style." },
               { href: "/recipes", title: "Recipes", desc: "Filterable vegan & gluten-free recipes with real photos." },
-              { href: "/mindshift", title: "MindShift", desc: "MindShift AI: log your practice, track streaks, get personalized recommendations." },
+              { href: "/mindshift", title: "MindShift", desc: "MindShift AI: coming soon to the app. Join the waitlist to be first to know." },
               {
                 href: "https://aetherayoga.com/bali.html",
                 title: "Retreats",
