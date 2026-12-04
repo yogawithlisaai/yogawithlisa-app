@@ -109,31 +109,31 @@ export function LiveGroupClasses() {
           <div className="md:overflow-x-auto">
             <table className="w-full border-collapse text-[0.95rem] md:table-fixed" aria-label="In-person yoga schedule">
               <colgroup>
-                <col className="md:w-[18%]" />
+                <col className="md:w-[16%]" />
                 <col className="md:w-[11%]" />
-                <col className="md:w-[9%]" />
-                <col className="md:w-[14%]" />
-                <col className="md:w-[9%]" />
-                <col className="md:w-[27%]" />
+                <col className="md:w-[11%]" />
+                <col className="md:w-[13%]" />
+                <col className="md:w-[12%]" />
+                <col className="md:w-[25%]" />
                 <col className="md:w-[12%]" />
               </colgroup>
               <thead className="hidden md:table-header-group">
                 <tr>
-                  <th scope="col" className="border-b border-[#ddd] p-3 text-left text-[0.8rem] font-semibold uppercase tracking-[0.1em]">Date</th>
-                  <th scope="col" className="border-b border-[#ddd] p-3 text-left text-[0.8rem] font-semibold uppercase tracking-[0.1em]">Time</th>
-                  <th scope="col" className="border-b border-[#ddd] p-3 text-left text-[0.8rem] font-semibold uppercase tracking-[0.1em]">Duration</th>
-                  <th scope="col" className="border-b border-[#ddd] p-3 text-left text-[0.8rem] font-semibold uppercase tracking-[0.1em]">Class</th>
-                  <th scope="col" className="border-b border-[#ddd] p-3 text-left text-[0.8rem] font-semibold uppercase tracking-[0.1em]">Instructor</th>
-                  <th scope="col" className="border-b border-[#ddd] p-3 text-left text-[0.8rem] font-semibold uppercase tracking-[0.1em]">Location</th>
-                  <th scope="col" className="border-b border-[#ddd] p-3 text-right text-[0.8rem] font-semibold uppercase tracking-[0.1em]">Sign Up</th>
+                  <th scope="col" className="border-b border-[#ddd] whitespace-nowrap px-2 py-3 text-left text-[0.75rem] font-semibold uppercase tracking-[0.04em]">Date</th>
+                  <th scope="col" className="border-b border-[#ddd] whitespace-nowrap px-2 py-3 text-left text-[0.75rem] font-semibold uppercase tracking-[0.04em]">Time</th>
+                  <th scope="col" className="border-b border-[#ddd] whitespace-nowrap px-2 py-3 text-left text-[0.75rem] font-semibold uppercase tracking-[0.04em]">Duration</th>
+                  <th scope="col" className="border-b border-[#ddd] whitespace-nowrap px-2 py-3 text-left text-[0.75rem] font-semibold uppercase tracking-[0.04em]">Class</th>
+                  <th scope="col" className="border-b border-[#ddd] whitespace-nowrap px-2 py-3 text-left text-[0.75rem] font-semibold uppercase tracking-[0.04em]">Instructor</th>
+                  <th scope="col" className="border-b border-[#ddd] whitespace-nowrap px-2 py-3 text-left text-[0.75rem] font-semibold uppercase tracking-[0.04em]">Location</th>
+                  <th scope="col" className="border-b border-[#ddd] whitespace-nowrap px-2 py-3 text-right text-[0.75rem] font-semibold uppercase tracking-[0.04em]">Sign Up</th>
                 </tr>
               </thead>
               <tbody className="block md:table-row-group">
                 {visibleRows.map((row) => (
                   <tr key={row.id} id={row.id} className="mb-3 block border-b border-[#eee] pb-3 md:mb-0 md:table-row md:border-b md:pb-0">
                     <td className="block whitespace-nowrap py-1 md:table-cell md:whitespace-normal md:p-3">{row.date}</td>
-                    <td className="block whitespace-nowrap py-1 md:table-cell md:p-3">{row.time}</td>
-                    <td className="block whitespace-nowrap py-1 md:table-cell md:p-3">{row.duration}</td>
+                    <td className="block whitespace-nowrap py-1 md:table-cell md:whitespace-normal md:p-3">{row.time}</td>
+                    <td className="block whitespace-nowrap py-1 md:table-cell md:whitespace-normal md:p-3">{row.duration}</td>
                     <td className="block py-1 md:table-cell md:p-3">{row.className}</td>
                     <td className="block py-1 md:table-cell md:p-3">{row.instructor}</td>
                     <td className="block break-words py-1 md:table-cell md:p-3">{row.location}</td>
