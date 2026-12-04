@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   const stripe = getStripe();
 
   // Signed-in visitor (already has a free account, or is renewing): attach the subscription to
-  // their user_id immediately and land back on /classes once done.
+  // their user_id immediately and land back on /library once done.
   if (user) {
     const session = await stripe.checkout.sessions.create({
       mode: "subscription",
@@ -24,8 +24,8 @@ export async function POST(req: Request) {
       payment_method_collection: "always",
       client_reference_id: user.id,
       customer_email: user.email,
-      success_url: `${origin}/classes?membership=success`,
-      cancel_url: `${origin}/classes?membership=cancelled`,
+      success_url: `${origin}/library?membership=success`,
+      cancel_url: `${origin}/library?membership=cancelled`,
     });
     if (!session.url) return NextResponse.json({ message: "Could not start checkout" }, { status: 500 });
     return NextResponse.json({ url: session.url });

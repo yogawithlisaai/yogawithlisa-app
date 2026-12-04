@@ -28,7 +28,7 @@ export function MindShiftPlaceholder() {
           Join to unlock MindShift AI
         </Link>
         <Link
-          href="/classes#free-1"
+          href="/library#free-1"
           className="rounded-full px-7 py-3.5 text-xs font-semibold uppercase tracking-widest"
           style={{ border: "1px solid var(--hairline)", color: "var(--espresso, #1a1a1a)" }}
         >

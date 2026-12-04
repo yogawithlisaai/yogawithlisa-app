@@ -25,11 +25,6 @@ export function FreeSeriesEmailCapture() {
     onSuccess: () => localStorage.setItem(DISMISSED_KEY, "1"),
   });
 
-  function dismiss() {
-    localStorage.setItem(DISMISSED_KEY, "1");
-    setHidden(true);
-  }
-
   if (hidden) return null;
 
   if (isSuccess) {
@@ -66,13 +61,6 @@ export function FreeSeriesEmailCapture() {
           className="whitespace-nowrap rounded-full bg-[var(--color-ink)] px-5 py-2 text-xs font-semibold uppercase tracking-widest text-white hover:opacity-90 disabled:opacity-60"
         >
           {isPending ? "Joining…" : "Join"}
-        </button>
-        <button
-          type="button"
-          onClick={dismiss}
-          className="whitespace-nowrap text-xs text-[var(--color-ink-soft)] underline hover:text-[var(--color-ink)]"
-        >
-          No thanks
         </button>
       </form>
       {isError && <p className="text-xs text-[#a4453a]">Something went wrong. Please try again.</p>}

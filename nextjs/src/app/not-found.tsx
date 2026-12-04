@@ -21,10 +21,10 @@ export default function NotFound() {
               Home
             </Link>
             <Link
-              href="/classes"
+              href="/library"
               className="rounded-full border border-[var(--color-ink)] px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-[var(--color-ink)] transition-colors hover:bg-white"
             >
-              Classes
+              Library
             </Link>
             <Link
               href="/pricing"

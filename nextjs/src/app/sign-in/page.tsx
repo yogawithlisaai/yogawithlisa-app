@@ -18,7 +18,7 @@ export default function SignIn() {
 function SignInForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectTo = searchParams.get("redirect") || "/classes#free-1";
+  const redirectTo = searchParams.get("redirect") || "/library#free-1";
   const supabase = useMemo(() => createClient(), []);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

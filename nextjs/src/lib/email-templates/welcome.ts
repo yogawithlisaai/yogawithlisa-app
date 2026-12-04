@@ -50,7 +50,7 @@ export function buildWelcomeEmail(firstName: string) {
                 <table role="presentation" cellpadding="0" cellspacing="0">
                   <tr>
                     <td style="border-radius:999px; background-color:#1a1a1a;">
-                      <a href="${SITE_URL}/classes#free-1" style="display:inline-block; padding:14px 32px; font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#ffffff; text-decoration:none;">
+                      <a href="${SITE_URL}/library#free-1" style="display:inline-block; padding:14px 32px; font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#ffffff; text-decoration:none;">
                         Start your first class
                       </a>
                     </td>

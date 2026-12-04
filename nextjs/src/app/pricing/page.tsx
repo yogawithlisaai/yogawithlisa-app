@@ -81,7 +81,7 @@ export default function PricingPage() {
 
         <p className="mx-auto mt-10 max-w-lg text-center text-sm text-[var(--color-ink-soft)]">
           Prefer to try a class first?{" "}
-          <Link href="/classes#free-1" className="font-semibold text-[var(--color-ink)] hover:underline">
+          <Link href="/library#free-1" className="font-semibold text-[var(--color-ink)] hover:underline">
             Start the free Grounded Mornings series
           </Link>
           , no account needed.

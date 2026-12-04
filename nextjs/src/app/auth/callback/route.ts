@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 /** Only allow same-site relative paths, so ?redirect= can't be used for an open redirect. */
 function sanitizeRedirect(value: string | null): string {
   if (!value || !value.startsWith("/") || value.startsWith("//")) {
-    return "/classes#free-1";
+    return "/library#free-1";
   }
   return value;
 }
@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
   const intent = searchParams.get("intent");
   const plan = searchParams.get("plan") === "yearly" ? "yearly" : "monthly";
   const redirectTo =
-    intent === "trial" ? `/classes?start_trial=${plan}` : sanitizeRedirect(searchParams.get("redirect"));
+    intent === "trial" ? `/library?start_trial=${plan}` : sanitizeRedirect(searchParams.get("redirect"));
   const providerError = searchParams.get("error_description") || searchParams.get("error");
 
   const signInWithError = () => {

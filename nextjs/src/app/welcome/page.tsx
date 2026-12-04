@@ -44,7 +44,7 @@ function WelcomeContent() {
   const setPasswordMutation = useMutation({
     mutationFn: () => postJson("/api/billing/set-password", { session_id: sessionId, name, password }),
     onSuccess: () => {
-      router.push("/classes");
+      router.push("/library");
       router.refresh();
     },
   });
@@ -105,7 +105,7 @@ function WelcomeContent() {
             attached.
           </p>
           <Link
-            href={`/sign-in?redirect=${encodeURIComponent("/classes")}`}
+            href={`/sign-in?redirect=${encodeURIComponent("/library")}`}
             className="mt-6 block w-full rounded-full bg-[var(--color-ink)] px-6 py-3 text-center text-xs font-semibold uppercase tracking-widest text-white hover:opacity-90"
           >
             Sign in

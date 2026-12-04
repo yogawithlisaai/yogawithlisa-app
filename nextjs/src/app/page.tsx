@@ -26,7 +26,7 @@ export default function Home() {
           </h1>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/classes"
+              href="/library"
               className="rounded-full bg-[var(--color-ink)] px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-white transition-opacity hover:opacity-85"
             >
               Start Now
@@ -57,12 +57,12 @@ export default function Home() {
                 free, always. No login and no credit card required.
               </p>
             </div>
-            <Link href="/classes" className="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)] hover:opacity-70">
+            <Link href="/library" className="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)] hover:opacity-70">
               View all classes →
             </Link>
           </div>
           <Link
-            href="/classes#free-1"
+            href="/library#free-1"
             className="mt-8 inline-block rounded-full bg-[var(--color-ink)] px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-white transition-opacity hover:opacity-85"
           >
             Start Day 1 Free →
@@ -141,7 +141,7 @@ export default function Home() {
           </h2>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { href: "/classes", title: "Classes", desc: "On-demand video library by duration, level, and style." },
+              { href: "/library", title: "Classes", desc: "On-demand video library by duration, level, and style." },
               { href: "/recipes", title: "Recipes", desc: "Filterable vegan & gluten-free recipes with real photos." },
               { href: "/mindshift", title: "MindShift", desc: "MindShift AI: coming soon to the app. Join the waitlist to be first to know." },
               {

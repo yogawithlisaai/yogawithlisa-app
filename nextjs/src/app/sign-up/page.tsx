@@ -20,7 +20,7 @@ export default function SignUp() {
 function SignUpForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectTo = searchParams.get("redirect") || "/classes#free-1";
+  const redirectTo = searchParams.get("redirect") || "/library#free-1";
   const intent = searchParams.get("intent"); // "trial" when arriving from a Start Trial button
   const plan = searchParams.get("plan") === "yearly" ? "yearly" : "monthly";
   const isTrial = intent === "trial";
@@ -72,7 +72,7 @@ function SignUpForm() {
         return;
       } catch {
         // Account was created either way — send them to the library where they can retry the trial.
-        router.push("/classes");
+        router.push("/library");
         router.refresh();
         return;
       }
@@ -134,7 +134,7 @@ function SignUpForm() {
             </ul>
             <p className="mt-3">
               Just want to try a class first?{" "}
-              <Link href="/classes#free-1" className="font-semibold text-[var(--color-ink)] hover:underline">
+              <Link href="/library#free-1" className="font-semibold text-[var(--color-ink)] hover:underline">
                 Start the free series
               </Link>{" "}
               instead, no account needed.

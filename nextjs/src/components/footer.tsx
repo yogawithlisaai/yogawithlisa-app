@@ -54,7 +54,7 @@ export function Footer() {
           <div>
             <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-white/35">Explore</p>
             <ul className="space-y-3 text-sm text-white/65">
-              <li><Link href="/classes" className="hover:text-white">Classes</Link></li>
+              <li><Link href="/library" className="hover:text-white">Classes</Link></li>
               <li><Link href="/pricing" className="hover:text-white">Pricing</Link></li>
               <li><Link href="/recipes" className="hover:text-white">Recipes</Link></li>
               <li><Link href="/mindshift" className="hover:text-white">MindShift</Link></li>
