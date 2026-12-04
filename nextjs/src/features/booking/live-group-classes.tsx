@@ -36,11 +36,8 @@ const ROWS: ClassRow[] = [
   { id: "sb-dec10", date: "Thursday, December 10th", dateISO: "2026-12-10", time: "5:00 PM PT", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
   { id: "sb-dec17", date: "Thursday, December 17th", dateISO: "2026-12-17", time: "5:00 PM PT", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
 
-  // First-Saturday donation-based pop-up. Nov 7 skipped.
-  { id: "tantara-dec5", date: "Saturday, December 5th", dateISO: "2026-12-05", time: "10:30 AM PT", duration: "1 hr", className: "Movement & Matcha", instructor: "Lisa", location: "Tantara SF, 914 Pacific Ave, San Francisco, CA 94133 (donation-based)", cta: { type: "link", href: "https://partiful.com/e/6U7Uw5wj8zEFg3BcEH2W?c=uajtumqh" } },
-
   // Wellness talk, not a yoga class — no liability-waiver signup modal applies.
-  { id: "alchemy-dec6", date: "Sunday, December 6th", dateISO: "2026-12-06", time: "4:00 PM PT", duration: "30 min", className: "Gut Health Talk (Wellness Talk, not a yoga class)", instructor: "Lisa", location: "Alchemy Springs, 939 Post St, San Francisco, CA 94109", cta: { type: "link", href: "https://luma.com/alchemy-x8ex" } },
+  { id: "alchemy-dec6", date: "Sunday, December 6th", dateISO: "2026-12-06", time: "4:00 PM PT", duration: "30 min", className: "Gut-Brain Axis Wellness Talk", instructor: "Lisa", location: "Alchemy Springs, 939 Post St, San Francisco, CA 94109", cta: { type: "link", href: "https://luma.com/alchemy-x8ex" } },
 ];
 
 function todayISO(): string {
