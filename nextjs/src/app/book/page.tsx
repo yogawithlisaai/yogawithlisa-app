@@ -4,6 +4,7 @@ import { useState } from "react";
 import { InlineWidget } from "react-calendly";
 import { PageShell } from "@/components/page-shell";
 import { LiveGroupClasses } from "@/features/booking/live-group-classes";
+import { FindAnEvent } from "@/features/booking/find-an-event";
 import { CorporateWellness } from "@/features/booking/corporate-wellness";
 import { RetreatSessions } from "@/features/booking/retreat-sessions";
 
@@ -99,7 +100,10 @@ export default function Book() {
             )}
             {activeCategory.embedType === "custom" ? (
               activeCategory.id === "group" ? (
-                <LiveGroupClasses />
+                <>
+                  <LiveGroupClasses />
+                  <FindAnEvent />
+                </>
               ) : activeCategory.id === "corporate" ? (
                 <CorporateWellness />
               ) : (

@@ -36,6 +36,12 @@ const ROWS: ClassRow[] = [
   { id: "sb-dec10", date: "Thursday, December 10th", dateISO: "2026-12-10", time: "5:00 PM PT", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
   { id: "sb-dec17", date: "Thursday, December 17th", dateISO: "2026-12-17", time: "5:00 PM PT", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
 
+  // Added 2026-12-18. Time not yet confirmed; update `time` on each row once set.
+  { id: "sb-jan7", date: "Thursday, January 7th", dateISO: "2027-01-07", time: "time coming soon", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
+  { id: "sb-jan14", date: "Thursday, January 14th", dateISO: "2027-01-14", time: "time coming soon", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
+  { id: "sb-jan21", date: "Thursday, January 21st", dateISO: "2027-01-21", time: "time coming soon", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
+  { id: "sb-jan28", date: "Thursday, January 28th", dateISO: "2027-01-28", time: "time coming soon", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
+
   // Wellness talk, not a yoga class — no liability-waiver signup modal applies.
   { id: "alchemy-dec6", date: "Sunday, December 6th", dateISO: "2026-12-06", time: "4:00 PM PT", duration: "30 min", className: "Gut-Brain Axis Wellness Talk", instructor: "Lisa", location: "Alchemy Springs, 939 Post St, San Francisco, CA 94109", cta: { type: "link", href: "https://luma.com/alchemy-x8ex" } },
 ];
