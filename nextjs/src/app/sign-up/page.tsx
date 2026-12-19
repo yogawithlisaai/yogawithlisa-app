@@ -106,16 +106,9 @@ function SignUpForm() {
     <PageShell>
       <section className="flex min-h-[92vh] items-center justify-center bg-[var(--color-cream)] px-6 pt-24 pb-16">
         <div className="w-full max-w-md">
-          <h1 className="text-center font-serif text-3xl text-[var(--color-ink)] sm:text-4xl">
-            {isTrial ? (
-              <>
-                Start your <em className="italic">7-day trial</em>
-              </>
-            ) : (
-              <>
-                Start your <em className="italic">practice</em>
-              </>
-            )}
+          <p className="label text-center">01 · sign up</p>
+          <h1 className="mt-3 text-center text-3xl text-[var(--color-ink)] sm:text-4xl">
+            {isTrial ? "start your 7-day trial" : "start your practice"}
           </h1>
           <p className="mt-2 text-center text-[var(--color-ink-soft)]">
             {isTrial
@@ -123,7 +116,10 @@ function SignUpForm() {
               : "Create a free account to save your logs, streaks, and check-ins."}
           </p>
 
-          <div className="mt-6 rounded-[20px] border border-[var(--color-line)] bg-white p-5 text-sm text-[var(--color-ink-soft)]">
+          <div
+            className="mt-6 rounded-[20px] border border-[var(--color-line)] p-5 text-sm text-[var(--color-ink-soft)]"
+            style={{ backgroundColor: "var(--paper)" }}
+          >
             <p className="font-semibold text-[var(--color-ink)]">
               {plan === "yearly" ? "Yearly plan: $169.99/year" : "Monthly plan: $16.99/month"}
             </p>
@@ -141,15 +137,16 @@ function SignUpForm() {
             </p>
           </div>
 
-          <div className="mt-6 rounded-[20px] border border-[var(--color-line)] bg-white p-8">
+          <div className="mt-6 rounded-[20px] border border-[var(--color-line)] p-8" style={{ backgroundColor: "var(--paper)" }}>
             <button
               type="button"
               onClick={handleGoogleSignIn}
               disabled={googleLoading || loading}
-              className="flex w-full items-center justify-center gap-3 rounded-full border border-[var(--color-line)] bg-white px-6 py-3 text-xs font-semibold uppercase tracking-widest text-[var(--color-ink)] hover:opacity-90 disabled:opacity-60"
+              className="btn-brand flex w-full items-center justify-center gap-3 rounded-full border border-[var(--color-line)] px-6 py-3 hover:opacity-90 disabled:opacity-60"
+              style={{ backgroundColor: "var(--paper)", color: "var(--color-ink)" }}
             >
               <GoogleLogo />
-              {googleLoading ? "Redirecting..." : "Continue with Google"}
+              {googleLoading ? "redirecting..." : "continue with google"}
             </button>
 
             <div className="my-6 flex items-center gap-4">
@@ -214,9 +211,10 @@ function SignUpForm() {
               <button
                 type="submit"
                 disabled={loading || googleLoading || !passwordValid}
-                className="w-full rounded-full bg-[var(--color-ink)] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-white hover:opacity-90 disabled:opacity-60"
+                className="btn-brand w-full rounded-full px-6 py-3 hover:opacity-90 disabled:opacity-60"
+                style={{ backgroundColor: "var(--espresso)", color: "var(--paper)" }}
               >
-                {loading ? "Creating account..." : isTrial ? "Create account & continue" : "Create account"}
+                {loading ? "creating account..." : isTrial ? "create account & continue" : "create account"}
               </button>
               <p className="text-center text-xs text-[var(--color-ink-soft)]">
                 By creating an account you agree to our{" "}

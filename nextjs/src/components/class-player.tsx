@@ -50,8 +50,8 @@ export function ClassPlayer({
             e.currentTarget.style.display = "none";
           }}
         />
-        <span className="relative z-10 rounded-full bg-white/90 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-ink)]">
-          Coming soon
+        <span className="label relative z-10 rounded-full px-4 py-1.5" style={{ backgroundColor: "var(--paper)" }}>
+          coming soon
         </span>
       </div>
     );
@@ -157,8 +157,8 @@ export function ClassPlayer({
         </span>
       )}
       {status === "locked" && (
-        <span className="absolute inset-x-3 bottom-3 z-10 text-center text-xs text-white">
-          Members only. Join below to unlock this class.
+        <span className="absolute inset-x-3 bottom-3 z-10 text-center text-xs lowercase text-white">
+          subscribe to unlock the full library
         </span>
       )}
     </button>

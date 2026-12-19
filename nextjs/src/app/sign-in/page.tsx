@@ -59,20 +59,20 @@ function SignInForm() {
     <PageShell>
       <section className="flex min-h-[92vh] items-center justify-center bg-[var(--color-cream)] px-6 pt-24">
         <div className="w-full max-w-md">
-          <h1 className="text-center font-serif text-3xl text-[var(--color-ink)] sm:text-4xl">
-            Welcome <em className="italic">back</em>
-          </h1>
+          <p className="label text-center">01 · sign in</p>
+          <h1 className="mt-3 text-center text-3xl text-[var(--color-ink)] sm:text-4xl">welcome back</h1>
           <p className="mt-2 text-center text-[var(--color-ink-soft)]">Sign in to pick up your practice where you left off.</p>
 
-          <div className="mt-9 rounded-[20px] border border-[var(--color-line)] bg-white p-8">
+          <div className="mt-9 rounded-[20px] border border-[var(--color-line)] p-8" style={{ backgroundColor: "var(--paper)" }}>
             <button
               type="button"
               onClick={handleGoogleSignIn}
               disabled={googleLoading || loading}
-              className="flex w-full items-center justify-center gap-3 rounded-full border border-[var(--color-line)] bg-white px-6 py-3 text-xs font-semibold uppercase tracking-widest text-[var(--color-ink)] hover:opacity-90 disabled:opacity-60"
+              className="btn-brand flex w-full items-center justify-center gap-3 rounded-full border border-[var(--color-line)] px-6 py-3 hover:opacity-90 disabled:opacity-60"
+              style={{ backgroundColor: "var(--paper)", color: "var(--color-ink)" }}
             >
               <GoogleLogo />
-              {googleLoading ? "Redirecting..." : "Continue with Google"}
+              {googleLoading ? "redirecting..." : "continue with google"}
             </button>
 
             <div className="my-6 flex items-center gap-4">
@@ -106,9 +106,10 @@ function SignInForm() {
               <button
                 type="submit"
                 disabled={loading || googleLoading}
-                className="w-full rounded-full bg-[var(--color-ink)] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-white hover:opacity-90 disabled:opacity-60"
+                className="btn-brand w-full rounded-full px-6 py-3 hover:opacity-90 disabled:opacity-60"
+                style={{ backgroundColor: "var(--espresso)", color: "var(--paper)" }}
               >
-                {loading ? "Signing in..." : "Sign in"}
+                {loading ? "signing in..." : "sign in"}
               </button>
             </form>
           </div>

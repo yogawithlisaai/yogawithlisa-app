@@ -14,34 +14,34 @@ export function buildWelcomeEmail(firstName: string) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${subject}</title>
   </head>
-  <body style="margin:0; padding:0; background-color:#faf8f5; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#faf8f5; padding:48px 16px;">
+  <body style="margin:0; padding:0; background-color:#F8F4EF; font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F8F4EF; padding:48px 16px;">
       <tr>
         <td align="center">
           <table role="presentation" width="100%" style="max-width:520px;" cellpadding="0" cellspacing="0">
             <tr>
               <td align="center" style="padding-bottom:40px;">
-                <span style="font-family:Georgia,'Times New Roman',serif; font-style:italic; font-size:22px; color:#111111; text-transform:lowercase; letter-spacing:0.02em;">yoga with lisa rose</span>
+                <span style="font-weight:300; font-size:18px; color:#3E2A20; text-transform:lowercase; letter-spacing:0.18em;">yoga with lisa rose</span>
               </td>
             </tr>
             <tr>
-              <td style="background-color:#ffffff; border-radius:20px; padding:48px 40px;">
-                <h1 style="margin:0 0 24px; font-family:Georgia,'Times New Roman',serif; font-weight:500; font-size:28px; line-height:1.3; color:#111111;">
-                  Welcome, <em style="font-style:italic;">${firstName}</em>
+              <td style="background-color:#EFE5D8; border-radius:20px; padding:48px 40px;">
+                <h1 style="margin:0 0 24px; font-weight:300; font-size:28px; line-height:1.3; color:#3E2A20; text-transform:lowercase;">
+                  hello, beautiful, ${firstName}.
                 </h1>
 
-                <p style="margin:0 0 20px; font-size:15px; line-height:1.7; color:rgba(17,17,17,0.72);">
+                <p style="margin:0 0 20px; font-size:15px; line-height:1.7; color:rgba(62,42,32,0.72);">
                   Welcome to Yoga with Lisa Rose. I'm so happy you're here.
                 </p>
 
-                <p style="margin:0 0 20px; font-size:15px; line-height:1.7; color:rgba(17,17,17,0.72);">
+                <p style="margin:0 0 20px; font-size:15px; line-height:1.7; color:rgba(62,42,32,0.72);">
                   This community is built on one simple idea: yoga should fit into your life, not the other way around. You shouldn't have to rearrange your whole week to make time for your practice. Your practice should meet you where you are, whether that's ten minutes before work or a long, slow flow on a Sunday.
                 </p>
 
-                <p style="margin:0 0 12px; font-size:15px; line-height:1.7; color:rgba(17,17,17,0.72);">
+                <p style="margin:0 0 12px; font-size:15px; line-height:1.7; color:rgba(62,42,32,0.72);">
                   Here's what's waiting for you, free:
                 </p>
-                <ul style="margin:0 0 24px; padding-left:20px; font-size:15px; line-height:1.9; color:rgba(17,17,17,0.72);">
+                <ul style="margin:0 0 24px; padding-left:20px; font-size:15px; line-height:1.9; color:rgba(62,42,32,0.72);">
                   <li>Classes you can do from anywhere, including the Grounded Mornings series</li>
                   <li>Recipes to nourish your practice</li>
                   <li>Blog posts on movement, breath, and the science of feeling good</li>
@@ -49,15 +49,15 @@ export function buildWelcomeEmail(firstName: string) {
 
                 <table role="presentation" cellpadding="0" cellspacing="0">
                   <tr>
-                    <td style="border-radius:999px; background-color:#1a1a1a;">
-                      <a href="${SITE_URL}/library#free-1" style="display:inline-block; padding:14px 32px; font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#ffffff; text-decoration:none;">
-                        Start your first class
+                    <td style="border-radius:999px; background-color:#3E2A20;">
+                      <a href="${SITE_URL}/library#free-1" style="display:inline-block; padding:14px 32px; font-size:13px; font-weight:400; letter-spacing:0.12em; text-transform:lowercase; color:#F8F4EF; text-decoration:none;">
+                        start your first class
                       </a>
                     </td>
                   </tr>
                 </table>
 
-                <p style="margin:40px 0 0; font-size:15px; line-height:1.7; color:rgba(17,17,17,0.72);">
+                <p style="margin:40px 0 0; font-size:15px; line-height:1.7; color:rgba(62,42,32,0.72);">
                   With so much gratitude,<br />
                   Lisa
                 </p>
@@ -65,13 +65,13 @@ export function buildWelcomeEmail(firstName: string) {
             </tr>
             <tr>
               <td align="center" style="padding-top:32px;">
-                <p style="margin:0 0 8px; font-size:12px; line-height:1.6; color:rgba(17,17,17,0.4);">
-                  &copy; Yoga with Lisa. All rights reserved.
+                <p style="margin:0 0 8px; font-size:12px; line-height:1.6; color:rgba(62,42,32,0.4);">
+                  &copy; 2027 Lisa Eshun-Wilson and Associates, LLC, dba Yoga with Lisa Rose.
                 </p>
-                <p style="margin:0; font-size:12px; line-height:1.6; color:rgba(17,17,17,0.4);">
-                  <a href="${SITE_URL}/privacy" style="color:rgba(17,17,17,0.4); text-decoration:underline;">Privacy Policy</a>
+                <p style="margin:0; font-size:12px; line-height:1.6; color:rgba(62,42,32,0.4);">
+                  <a href="${SITE_URL}/privacy" style="color:rgba(62,42,32,0.4); text-decoration:underline;">Privacy Policy</a>
                   &nbsp;&middot;&nbsp;
-                  <a href="${SITE_URL}/email-preferences" style="color:rgba(17,17,17,0.4); text-decoration:underline;">Email preferences</a>
+                  <a href="${SITE_URL}/email-preferences" style="color:rgba(62,42,32,0.4); text-decoration:underline;">Email preferences</a>
                 </p>
               </td>
             </tr>

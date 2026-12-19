@@ -58,12 +58,10 @@ export default function Book() {
 
   return (
     <PageShell>
-      <section className="bg-[var(--color-dark)] px-5 pb-16 pt-32 sm:px-6 sm:pt-36">
+      <section className="bg-[var(--color-dark)] px-5 pb-16 pt-28 sm:px-6 sm:pt-32">
         <div className="mx-auto max-w-[1200px]">
-          <p className="text-xs font-semibold uppercase tracking-widest text-white/60">Work with Lisa</p>
-          <h1 className="mt-3 font-serif text-4xl text-white sm:text-5xl">
-            Book with <em className="italic">Lisa</em>
-          </h1>
+          <p className="label" style={{ color: "rgba(248,244,239,0.6)" }}>01 · work with lisa</p>
+          <h1 className="mt-3 text-4xl text-white sm:text-5xl">book with lisa</h1>
           <p className="mt-4 max-w-xl text-white/60">
             Choose the kind of session you&apos;re looking for, then find a time that works for you.
           </p>
@@ -75,11 +73,12 @@ export default function Book() {
                 onClick={() => setActive(c.id)}
                 className={`rounded-[20px] border p-6 text-left transition-colors ${
                   active === c.id
-                    ? "border-white bg-white"
+                    ? "border-white"
                     : "border-[var(--color-line-dark)] bg-[var(--color-dark-card)] hover:bg-[#2c2c2c]"
                 }`}
+                style={active === c.id ? { backgroundColor: "var(--paper)" } : undefined}
               >
-                <p className={`font-serif text-lg ${active === c.id ? "text-[var(--color-ink)]" : "text-white"}`}>{c.label}</p>
+                <p className={`text-lg ${active === c.id ? "text-[var(--color-ink)]" : "text-white"}`}>{c.label}</p>
                 <p className={`mt-2 text-xs leading-relaxed ${active === c.id ? "text-[var(--color-ink-soft)]" : "text-white/50"}`}>{c.desc}</p>
               </button>
             ))}
@@ -87,10 +86,10 @@ export default function Book() {
         </div>
       </section>
 
-      <section className="bg-white px-5 py-20 sm:px-6">
+      <section className="px-5 py-20 sm:px-6" style={{ backgroundColor: "var(--paper)" }}>
         <div className="mx-auto max-w-4xl">
           <div className="rounded-[20px] border border-[var(--color-line)] p-4 sm:p-6">
-            <h2 className="mb-1 font-serif text-xl text-[var(--color-ink)]">{activeCategory.label}</h2>
+            <h2 className="mb-1 text-xl text-[var(--color-ink)]">{activeCategory.label}</h2>
             {activeCategory.embedType !== "custom" && (
               <p className="mb-4 text-sm text-[var(--color-ink-soft)]">
                 {activeCategory.embedType === "calendly"

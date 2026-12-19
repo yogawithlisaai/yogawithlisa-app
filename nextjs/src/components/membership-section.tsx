@@ -21,58 +21,77 @@ export function MembershipSection({ lockedClassTitle }: { lockedClassTitle?: str
   const { start, isPending, isError } = useStartTrial();
 
   return (
-    <section id="membership" className="scroll-mt-24 bg-[var(--color-cream)] px-5 py-20 sm:px-6">
-      <div className="mx-auto max-w-3xl rounded-[2.5rem] bg-[var(--color-dark)] px-8 py-14 text-center sm:py-16">
+    <section id="membership" className="scroll-mt-24 px-5 py-20 sm:px-6" style={{ backgroundColor: "var(--sand)" }}>
+      <div
+        className="mx-auto max-w-3xl rounded-[2.5rem] px-8 py-14 text-center sm:py-16"
+        style={{ backgroundColor: "var(--espresso)" }}
+      >
         {lockedClassTitle && (
-          <p className="mx-auto mb-6 max-w-sm rounded-full bg-white/10 px-5 py-2.5 text-sm text-white">
-            &ldquo;{lockedClassTitle}&rdquo; is part of the membership. Start your 7-day free trial to watch it.
+          <p
+            className="mx-auto mb-6 max-w-sm rounded-full px-5 py-2.5 text-sm lowercase"
+            style={{ backgroundColor: "var(--wild-rose)", color: "var(--espresso)" }}
+          >
+            &ldquo;{lockedClassTitle}&rdquo; is part of the membership. subscribe to unlock the full library.
           </p>
         )}
-        <p className="text-xs font-semibold uppercase tracking-widest text-white/60">Want more?</p>
-        <h2 className="mt-3 font-serif text-3xl text-white sm:text-4xl">Join Yoga with Lisa Rose</h2>
+        <p className="label" style={{ color: "rgba(248,244,239,0.6)" }}>03 · membership</p>
+        <h2 className="mt-3 text-3xl sm:text-4xl" style={{ color: "var(--paper)" }}>
+          join yoga with lisa rose
+        </h2>
 
         <ul className="mx-auto mt-8 max-w-sm space-y-3 text-left">
           {PERKS.map((perk) => (
-            <li key={perk} className="flex items-start gap-3 text-sm text-white/80">
-              <span aria-hidden="true" className="mt-0.5 text-white">✓</span>
+            <li key={perk} className="flex items-start gap-3 text-sm" style={{ color: "rgba(248,244,239,0.8)" }}>
+              <span aria-hidden="true" className="mt-0.5" style={{ color: "var(--wild-rose)" }}>✓</span>
               {perk}
             </li>
           ))}
         </ul>
 
-        <div className="mx-auto mt-9 inline-flex rounded-full border border-white/20 p-1">
+        <div className="mx-auto mt-9 inline-flex rounded-full border p-1" style={{ borderColor: "rgba(248,244,239,0.2)" }}>
           <button
             type="button"
             onClick={() => setPlan("monthly")}
-            className={`rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-widest transition-colors ${
-              plan === "monthly" ? "bg-white text-[var(--color-ink)]" : "text-white/70"
-            }`}
+            className="label rounded-full px-5 py-2 transition-colors"
+            style={
+              plan === "monthly"
+                ? { backgroundColor: "var(--paper)", color: "var(--espresso)" }
+                : { color: "rgba(248,244,239,0.7)" }
+            }
           >
-            Monthly: $16.99
+            monthly: $16.99
           </button>
           <button
             type="button"
             onClick={() => setPlan("yearly")}
-            className={`rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-widest transition-colors ${
-              plan === "yearly" ? "bg-white text-[var(--color-ink)]" : "text-white/70"
-            }`}
+            className="label rounded-full px-5 py-2 transition-colors"
+            style={
+              plan === "yearly"
+                ? { backgroundColor: "var(--paper)", color: "var(--espresso)" }
+                : { color: "rgba(248,244,239,0.7)" }
+            }
           >
-            Yearly: $169.99 (2 months free)
+            yearly: $169.99 (2 months free)
           </button>
         </div>
+
+        <p className="mt-6 text-sm" style={{ color: "rgba(248,244,239,0.7)" }}>
+          7-day free trial, then {plan === "monthly" ? "$16.99/month" : "$169.99/year"}.
+        </p>
 
         <button
           type="button"
           onClick={() => start(plan)}
           disabled={isPending}
-          className="mt-8 block w-full rounded-full bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-widest text-[var(--color-ink)] transition-opacity hover:opacity-90 disabled:opacity-60 sm:mx-auto sm:w-auto sm:px-9"
+          className="btn-brand mt-8 block w-full rounded-full px-6 py-3.5 transition-opacity hover:opacity-90 disabled:opacity-60 sm:mx-auto sm:w-auto sm:px-9"
+          style={{ backgroundColor: "var(--paper)", color: "var(--espresso)" }}
         >
-          {isPending ? "Redirecting…" : "Start your 7-day free trial"}
+          {isPending ? "redirecting…" : "start your 7-day free trial"}
         </button>
         {isError && (
-          <p className="mt-3 text-sm text-[#f2b8ab]">Something went wrong. Please try again.</p>
+          <p className="mt-3 text-sm" style={{ color: "#f2b8ab" }}>something went wrong. please try again.</p>
         )}
-        <p className="mt-4 text-xs text-white/40">Card required. Cancel anytime.</p>
+        <p className="mt-4 text-xs" style={{ color: "rgba(248,244,239,0.4)" }}>card required. cancel anytime.</p>
       </div>
     </section>
   );

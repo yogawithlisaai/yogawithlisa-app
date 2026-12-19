@@ -1,34 +1,81 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Brand tokens — pulled from the live yogawithlisa.ai computed styles (see design.md). */
+/* Yoga with Lisa Rose brand tokens (see brand/Yoga_with_Lisa_Rose_Brand_Kit_v0.6.pdf, src/styles/brand-tokens.css). */
 :root {
-  --color-dark: #1a1a1a;
-  --color-dark-card: #242424;
-  --color-terracotta: #654b36;
-  --color-taupe: #e3ddd6;
-  --color-forest: #2e312e;
-  --color-white: #ffffff;
-  --color-cream: #faf8f5;
-  --color-blush: #f2e4e1;
-  --color-ink: #111111;
-  --color-ink-soft: rgba(17, 17, 17, 0.62);
-  --color-line: rgba(17, 17, 17, 0.08);
-  --color-line-dark: rgba(255, 255, 255, 0.07);
+  --latte: #d9bb9e;
+  --mocha: #8a5e45;
+  --flat-mark: #7a5240;
+  --espresso: #3e2a20;
+  --paper: #f8f4ef;
+  --sand: #efe5d8;
+  --line: #e5d8c8;
+  --wild-rose: #cda6a1;
+  --evergreen: #253e3f;
+  --caramel: #ad8a6b;
+
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --tracking-label: 0.18em;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  /* Legacy variable names kept so every existing bg-[var(--color-*)] class picks up the
+     brand palette without a file-by-file rewrite. */
+  --color-dark: var(--espresso);
+  --color-dark-card: #4a3327;
+  --color-terracotta: var(--mocha);
+  --color-taupe: var(--sand);
+  --color-forest: var(--evergreen);
+  --color-white: var(--paper);
+  --color-cream: var(--sand);
+  --color-blush: var(--sand);
+  --color-ink: var(--espresso);
+  --color-ink-soft: rgba(62, 42, 32, 0.62);
+  --color-line: var(--line);
+  --color-line-dark: rgba(255, 255, 255, 0.08);
 }
 
 @layer base {
   body {
-    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-    background-color: var(--color-white);
-    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    background-color: var(--paper);
+    color: var(--espresso);
+    line-height: 1.6;
   }
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-playfair), ui-serif, Georgia, serif;
-    font-weight: 500;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    text-transform: lowercase;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+  }
+}
+
+@layer components {
+  .label {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: lowercase;
+    color: var(--mocha);
+  }
+  .btn-brand {
+    font-family: var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: lowercase;
+  }
+  .card-brand {
+    background: var(--sand);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
   }
 }
