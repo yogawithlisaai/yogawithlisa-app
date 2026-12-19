@@ -44,44 +44,51 @@ function ClassCard({
         <ClassPlayer v={v} onLocked={() => onLocked(v.title)} onEnded={v.featured ? () => setEnded(true) : undefined} />
         {ended && v.featured && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-black/85 p-5 text-center">
-            <p className="font-serif text-lg text-white">Nice practice.</p>
-            <p className="text-xs text-white/70">
-              Create a free account to save your streak and keep going with the series.
+            <p className="text-lg lowercase text-white">nice practice.</p>
+            <p className="text-xs lowercase text-white/70">
+              create a free account to save your streak and keep going with the series.
             </p>
             <a
-              href="/sign-up?redirect=%2Fclasses"
-              className="rounded-full bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-[var(--color-ink)] hover:opacity-90"
+              href="/sign-up?redirect=%2Flibrary"
+              className="btn-brand rounded-full px-5 py-2.5 hover:opacity-90"
+              style={{ backgroundColor: "var(--paper)", color: "var(--espresso)" }}
             >
-              Create a free account
+              create a free account
+            </a>
+            <a href="#membership" className="text-xs lowercase text-white/50 underline hover:text-white/80">
+              or subscribe to unlock the full library
             </a>
             <button
               type="button"
               onClick={() => setEnded(false)}
-              className="text-xs text-white/50 underline hover:text-white/80"
+              className="text-xs lowercase text-white/50 underline hover:text-white/80"
             >
-              Keep watching
+              keep watching
             </button>
           </div>
         )}
       </div>
       <div className="p-4 sm:p-6">
         <div className="mb-2 flex flex-wrap gap-1 sm:mb-3 sm:gap-1.5">
-          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white/70 sm:px-3 sm:py-1 sm:text-[11px]">
+          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] lowercase tracking-wide text-white/70 sm:px-3 sm:py-1 sm:text-[11px]" style={{ fontFamily: "var(--font-mono)" }}>
             {v.durationMinutes} min
           </span>
-          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white/70 sm:px-3 sm:py-1 sm:text-[11px]">
+          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] lowercase tracking-wide text-white/70 sm:px-3 sm:py-1 sm:text-[11px]" style={{ fontFamily: "var(--font-mono)" }}>
             {v.level}
           </span>
-          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white/70 sm:px-3 sm:py-1 sm:text-[11px]">
+          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] lowercase tracking-wide text-white/70 sm:px-3 sm:py-1 sm:text-[11px]" style={{ fontFamily: "var(--font-mono)" }}>
             {v.style}
           </span>
           {v.isFree && (
-            <span className="rounded-full bg-white px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-[var(--color-ink)] sm:px-3 sm:py-1 sm:text-[11px]">
-              Free
+            <span
+              className="rounded-full px-2 py-0.5 text-[9px] lowercase tracking-wide sm:px-3 sm:py-1 sm:text-[11px]"
+              style={{ fontFamily: "var(--font-mono)", backgroundColor: "var(--wild-rose)", color: "var(--espresso)" }}
+            >
+              free
             </span>
           )}
         </div>
-        <h3 className="font-serif text-base text-white sm:text-xl">{v.title}</h3>
+        <h3 className="text-base text-white sm:text-xl">{v.title}</h3>
         <p className="mt-1.5 text-xs leading-relaxed text-white/55 sm:mt-2 sm:text-sm">{v.description}</p>
       </div>
     </div>
@@ -154,25 +161,25 @@ export default function Classes() {
   return (
     <PageShell>
       {/* Header */}
-      <section className="bg-white px-5 pb-14 pt-32 sm:px-6 sm:pt-36">
+      <section className="px-5 pb-14 pt-28 sm:px-6 sm:pt-32" style={{ backgroundColor: "var(--paper)" }}>
         <div className="mx-auto max-w-[1200px]">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-terracotta)]">Class Library</p>
-          <h1 className="mt-3 font-serif text-4xl text-[var(--color-ink)] sm:text-5xl">
-            Practice on your <em className="italic">time</em>
+          <p className="label">01 · class library</p>
+          <h1 className="mt-3 text-4xl sm:text-5xl" style={{ color: "var(--espresso)" }}>
+            practice on your time
           </h1>
-          <p className="mt-4 max-w-xl text-[var(--color-ink-soft)]">
+          <p className="mt-4 max-w-xl" style={{ color: "var(--color-ink-soft)" }}>
             Filter by duration, level, and style, or start with the free vertical series below,
             made for practicing straight from your phone.
           </p>
         </div>
       </section>
 
-      {/* Featured vertical free series — cream tint */}
-      <section className="bg-[var(--color-cream)] px-5 py-16 sm:px-6">
+      {/* Featured vertical free series */}
+      <section className="px-5 py-16 sm:px-6" style={{ backgroundColor: "var(--sand)" }}>
         <div className="mx-auto max-w-[1200px]">
           <div className="mb-6">
-            <h2 className="font-serif text-2xl text-[var(--color-ink)]">Grounded Mornings: Free Series</h2>
-            <p className="text-sm text-[var(--color-ink-soft)]">Vertical format · Free forever</p>
+            <h2 className="text-2xl" style={{ color: "var(--espresso)" }}>grounded mornings: free series</h2>
+            <p className="label">vertical format · free forever</p>
           </div>
           <FreeSeriesEmailCapture />
           <div className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0">
@@ -192,15 +199,17 @@ export default function Classes() {
 
       {/* Filters — browsing the library never requires an account; locked classes show a
           preview and prompt to join only when a visitor actually presses play on them. */}
-      <section className="bg-white px-5 pb-8 pt-14 sm:px-6">
+      <section className="px-5 pb-8 pt-14 sm:px-6" style={{ backgroundColor: "var(--paper)" }}>
         <div className="mx-auto max-w-[1200px]">
+          <p className="label mb-3">02 · filter</p>
           <div className="flex flex-wrap gap-3">
             <select
               value={level}
               onChange={(e) => setLevel(e.target.value)}
-              className="rounded-full border border-[var(--color-line)] bg-transparent px-5 py-2.5 text-sm text-[var(--color-ink)]"
+              className="label rounded-full border bg-transparent px-5 py-2.5"
+              style={{ borderColor: "var(--line)", color: "var(--espresso)" }}
             >
-              <option value="All">All Levels</option>
+              <option value="All">all levels</option>
               {levels.slice(1).map((l) => (
                 <option key={l} value={l}>{l}</option>
               ))}
@@ -208,9 +217,10 @@ export default function Classes() {
             <select
               value={style}
               onChange={(e) => setStyle(e.target.value)}
-              className="rounded-full border border-[var(--color-line)] bg-transparent px-5 py-2.5 text-sm text-[var(--color-ink)]"
+              className="label rounded-full border bg-transparent px-5 py-2.5"
+              style={{ borderColor: "var(--line)", color: "var(--espresso)" }}
             >
-              <option value="All">All Styles</option>
+              <option value="All">all styles</option>
               {styles.map((s) => (
                 <option key={s} value={s}>{s}</option>
               ))}
@@ -218,7 +228,8 @@ export default function Classes() {
             <select
               value={duration.label}
               onChange={(e) => setDuration(durations.find((d) => d.label === e.target.value)!)}
-              className="rounded-full border border-[var(--color-line)] bg-transparent px-5 py-2.5 text-sm text-[var(--color-ink)]"
+              className="label rounded-full border bg-transparent px-5 py-2.5"
+              style={{ borderColor: "var(--line)", color: "var(--espresso)" }}
             >
               {durations.map((d) => (
                 <option key={d.label} value={d.label}>{d.label}</option>
@@ -229,7 +240,7 @@ export default function Classes() {
       </section>
 
       {/* Grid */}
-      <section className="bg-white px-5 pb-24 sm:px-6">
+      <section className="px-5 pb-24 sm:px-6" style={{ backgroundColor: "var(--paper)" }}>
         <div className="mx-auto max-w-[1200px]">
           <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3">
             {isLoading
@@ -237,7 +248,9 @@ export default function Classes() {
               : filtered.map((v) => <ClassCard key={v.id} v={v} onLocked={handleLocked} />)}
           </div>
           {!isLoading && filtered.length === 0 && (
-            <p className="py-16 text-center text-[var(--color-ink-soft)]">No classes match those filters yet.</p>
+            <p className="py-16 text-center" style={{ color: "var(--color-ink-soft)" }}>
+              no classes match those filters yet.
+            </p>
           )}
         </div>
       </section>

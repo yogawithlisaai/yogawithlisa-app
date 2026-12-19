@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Home from "../page";
 import { TrackVisit } from "@/components/track-visit";
+import { IgRedirect } from "./ig-redirect";
 
 const title = "Yoga with Lisa Rose";
 const description =
@@ -36,7 +36,7 @@ export default function InstagramLandingPage() {
   return (
     <>
       <TrackVisit path="/ig" source="instagram" />
-      <Home />
+      <IgRedirect />
     </>
   );
 }

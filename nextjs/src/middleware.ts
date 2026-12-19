@@ -6,7 +6,9 @@ import { wellnessTrackerEnabled } from "./lib/feature-flags";
 // scroll gate (<SignInGate>) instead of a server redirect, so it can preview then blur.
 // /wellness is only protected while its feature flag is on — while it's off the page 404s
 // for everyone regardless of auth, so it shouldn't redirect to sign-in first.
-const PROTECTED_PATHS = wellnessTrackerEnabled ? ["/wellness", "/reminders"] : ["/reminders"];
+const PROTECTED_PATHS = wellnessTrackerEnabled
+  ? ["/wellness", "/reminders", "/dashboard"]
+  : ["/reminders", "/dashboard"];
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
