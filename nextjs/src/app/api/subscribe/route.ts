@@ -1,4 +1,4 @@
-import { subscribeToAudience } from "@/lib/resend-audience";
+import { subscribeToSegment } from "@/lib/resend-segment";
 
 // The footer and popup newsletter forms on the static marketing site (yogawithlisarose.com)
 // call this route cross-origin, since that site has no server of its own to hold the Resend key.
@@ -46,8 +46,8 @@ export async function POST(req: Request) {
     );
   }
 
-  const result = await subscribeToAudience(email);
-  if (!result.subscribed && !result.simulated) {
+  const result = await subscribeToSegment(email);
+  if (!result.ok) {
     return Response.json(
       { ok: false, message: "Something went wrong. Please try again." },
       { status: 500, headers },
