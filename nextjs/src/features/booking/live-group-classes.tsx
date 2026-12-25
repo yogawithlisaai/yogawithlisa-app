@@ -19,9 +19,7 @@ type ClassRow = {
   date: string;
   dateISO: string;
   time: string;
-  duration: string;
   className: string;
-  instructor: string;
   location: string;
   cta: { type: "modal" } | { type: "link"; href: string } | { type: "text"; label: string };
 };
@@ -32,18 +30,17 @@ const SPORTS_BASEMENT_URL =
 // Updated 2026-11-23. Sports Basement dates skip Nov 5 (traveling), Nov 26
 // (Thanksgiving), Dec 24 and Dec 31 (holidays).
 const ROWS: ClassRow[] = [
-  { id: "sb-dec3", date: "Thursday, December 3rd", dateISO: "2026-12-03", time: "5:00 PM PT", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
-  { id: "sb-dec10", date: "Thursday, December 10th", dateISO: "2026-12-10", time: "5:00 PM PT", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
-  { id: "sb-dec17", date: "Thursday, December 17th", dateISO: "2026-12-17", time: "5:00 PM PT", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
+  { id: "sb-dec3", date: "Thursday, December 3rd", dateISO: "2026-12-03", time: "5:00 PM PT", className: "Vinyasa Flow", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
+  { id: "sb-dec10", date: "Thursday, December 10th", dateISO: "2026-12-10", time: "5:00 PM PT", className: "Vinyasa Flow", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
+  { id: "sb-dec17", date: "Thursday, December 17th", dateISO: "2026-12-17", time: "5:00 PM PT", className: "Vinyasa Flow", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
 
-  // Added 2026-12-18. Time not yet confirmed; update `time` on each row once set.
-  { id: "sb-jan7", date: "Thursday, January 7th", dateISO: "2027-01-07", time: "time coming soon", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
-  { id: "sb-jan14", date: "Thursday, January 14th", dateISO: "2027-01-14", time: "time coming soon", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
-  { id: "sb-jan21", date: "Thursday, January 21st", dateISO: "2027-01-21", time: "time coming soon", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
-  { id: "sb-jan28", date: "Thursday, January 28th", dateISO: "2027-01-28", time: "time coming soon", duration: "60 min", className: "Vinyasa Flow", instructor: "Lisa", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
+  { id: "sb-jan7", date: "Thursday, January 7th", dateISO: "2027-01-07", time: "5:00 PM PT", className: "Vinyasa Flow", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
+  { id: "sb-jan14", date: "Thursday, January 14th", dateISO: "2027-01-14", time: "5:00 PM PT", className: "Vinyasa Flow", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
+  { id: "sb-jan21", date: "Thursday, January 21st", dateISO: "2027-01-21", time: "5:00 PM PT", className: "Vinyasa Flow", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
+  { id: "sb-jan28", date: "Thursday, January 28th", dateISO: "2027-01-28", time: "5:00 PM PT", className: "Vinyasa Flow", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
 
   // Wellness talk, not a yoga class — no liability-waiver signup modal applies.
-  { id: "alchemy-dec6", date: "Sunday, December 6th", dateISO: "2026-12-06", time: "4:00 PM PT", duration: "30 min", className: "Gut-Brain Axis Wellness Talk", instructor: "Lisa", location: "Alchemy Springs, 939 Post St, San Francisco, CA 94109", cta: { type: "link", href: "https://luma.com/alchemy-x8ex" } },
+  { id: "alchemy-dec6", date: "Sunday, December 6th", dateISO: "2026-12-06", time: "4:00 PM PT", className: "Gut-Brain Axis Wellness Talk", location: "Alchemy Springs, 939 Post St, San Francisco, CA 94109", cta: { type: "link", href: "https://luma.com/alchemy-x8ex" } },
 ];
 
 function todayISO(): string {
@@ -115,21 +112,17 @@ export function LiveGroupClasses() {
           <div className="md:overflow-x-auto">
             <table className="w-full border-collapse text-[0.95rem] md:table-fixed" aria-label="In-person yoga schedule">
               <colgroup>
-                <col className="md:w-[16%]" />
-                <col className="md:w-[11%]" />
-                <col className="md:w-[11%]" />
+                <col className="md:w-[18%]" />
                 <col className="md:w-[13%]" />
-                <col className="md:w-[12%]" />
-                <col className="md:w-[25%]" />
-                <col className="md:w-[12%]" />
+                <col className="md:w-[22%]" />
+                <col className="md:w-[33%]" />
+                <col className="md:w-[14%]" />
               </colgroup>
               <thead className="hidden md:table-header-group">
                 <tr>
                   <th scope="col" className="border-b border-[#ddd] whitespace-nowrap px-2 py-3 text-left text-[0.75rem] font-semibold uppercase tracking-[0.04em]">Date</th>
                   <th scope="col" className="border-b border-[#ddd] whitespace-nowrap px-2 py-3 text-left text-[0.75rem] font-semibold uppercase tracking-[0.04em]">Time</th>
-                  <th scope="col" className="border-b border-[#ddd] whitespace-nowrap px-2 py-3 text-left text-[0.75rem] font-semibold uppercase tracking-[0.04em]">Duration</th>
                   <th scope="col" className="border-b border-[#ddd] whitespace-nowrap px-2 py-3 text-left text-[0.75rem] font-semibold uppercase tracking-[0.04em]">Class</th>
-                  <th scope="col" className="border-b border-[#ddd] whitespace-nowrap px-2 py-3 text-left text-[0.75rem] font-semibold uppercase tracking-[0.04em]">Instructor</th>
                   <th scope="col" className="border-b border-[#ddd] whitespace-nowrap px-2 py-3 text-left text-[0.75rem] font-semibold uppercase tracking-[0.04em]">Location</th>
                   <th scope="col" className="border-b border-[#ddd] whitespace-nowrap px-2 py-3 text-right text-[0.75rem] font-semibold uppercase tracking-[0.04em]">Sign Up</th>
                 </tr>
@@ -139,9 +132,7 @@ export function LiveGroupClasses() {
                   <tr key={row.id} id={row.id} className="mb-3 block border-b border-[#eee] pb-3 md:mb-0 md:table-row md:border-b md:pb-0">
                     <td className="block whitespace-nowrap py-1 md:table-cell md:whitespace-normal md:p-3">{row.date}</td>
                     <td className="block whitespace-nowrap py-1 md:table-cell md:whitespace-normal md:p-3">{row.time}</td>
-                    <td className="block whitespace-nowrap py-1 md:table-cell md:whitespace-normal md:p-3">{row.duration}</td>
                     <td className="block py-1 md:table-cell md:p-3">{row.className}</td>
-                    <td className="block py-1 md:table-cell md:p-3">{row.instructor}</td>
                     <td className="block break-words py-1 md:table-cell md:p-3">{row.location}</td>
                     <td className="mt-2 block w-full text-left md:mt-0 md:table-cell md:p-3 md:text-right">
                       {row.cta.type === "modal" && (
