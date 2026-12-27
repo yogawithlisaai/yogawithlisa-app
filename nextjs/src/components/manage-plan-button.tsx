@@ -17,8 +17,7 @@ export function ManagePlanButton() {
       type="button"
       onClick={() => portal.mutate()}
       disabled={portal.isPending}
-      className="btn-brand mt-4 inline-block rounded-full px-6 py-3 disabled:opacity-60"
-      style={{ backgroundColor: "var(--espresso)", color: "var(--paper)" }}
+      className="rise-btn w-full disabled:opacity-60 sm:w-auto"
     >
       {portal.isPending ? "redirecting…" : "manage your plan"}
     </button>

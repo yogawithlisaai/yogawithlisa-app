@@ -38,7 +38,7 @@ export function Nav() {
 
         <nav className="hidden items-center gap-6 sm:flex">
           <Link href="/library" className="label hover:opacity-70">
-            library
+            classes
           </Link>
           <Link href="/pricing" className="label hover:opacity-70">
             pricing
@@ -49,7 +49,10 @@ export function Nav() {
           {session ? (
             <>
               <Link href="/dashboard" className="label hover:opacity-70">
-                dashboard
+                home
+              </Link>
+              <Link href="/profile" className="label hover:opacity-70">
+                profile
               </Link>
               <button type="button" onClick={handleSignOut} className="label hover:opacity-70">
                 sign out
@@ -81,7 +84,7 @@ export function Nav() {
       {menuOpen && (
         <div className="border-t sm:hidden" style={{ borderColor: "var(--line)", backgroundColor: "var(--sand)" }}>
           <Link href="/library" onClick={() => setMenuOpen(false)} className="label block px-5 py-3">
-            library
+            classes
           </Link>
           <Link href="/pricing" onClick={() => setMenuOpen(false)} className="label block px-5 py-3">
             pricing
@@ -92,7 +95,10 @@ export function Nav() {
           {session ? (
             <>
               <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="label block px-5 py-3">
-                dashboard
+                home
+              </Link>
+              <Link href="/profile" onClick={() => setMenuOpen(false)} className="label block px-5 py-3">
+                profile
               </Link>
               <button
                 type="button"

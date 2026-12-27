@@ -116,7 +116,11 @@ export default function Recipes() {
         </div>
       </section>
 
-      {!isMember && <MembershipSection />}
+      {!isMember && (
+        <div className="mx-auto max-w-[1080px] px-5 pb-20 sm:px-6">
+          <MembershipSection />
+        </div>
+      )}
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setOpen(null)}>

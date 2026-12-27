@@ -7,8 +7,8 @@ import { wellnessTrackerEnabled } from "./lib/feature-flags";
 // /wellness is only protected while its feature flag is on — while it's off the page 404s
 // for everyone regardless of auth, so it shouldn't redirect to sign-in first.
 const PROTECTED_PATHS = wellnessTrackerEnabled
-  ? ["/wellness", "/reminders", "/dashboard"]
-  : ["/reminders", "/dashboard"];
+  ? ["/wellness", "/reminders", "/dashboard", "/profile"]
+  : ["/reminders", "/dashboard", "/profile"];
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -43,6 +43,7 @@ export async function middleware(request: NextRequest) {
   if (isProtected && !user) {
     const url = request.nextUrl.clone();
     url.pathname = "/sign-in";
+    url.search = `?redirect=${encodeURIComponent(request.nextUrl.pathname)}`;
     return NextResponse.redirect(url);
   }
 

@@ -1,121 +1,147 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { PageShell } from "@/components/page-shell";
-import { ManagePlanButton } from "@/components/manage-plan-button";
+import { AppShell } from "@/components/rise/app-shell";
+import { Art, artForClass } from "@/components/rise/art";
+import { EVENTS } from "@/data/events";
 import { createClient } from "@/lib/supabase/server";
 import { getPublicClassCatalog } from "@/lib/classes";
 
-const ACTIVE_STATUSES = new Set(["trialing", "active"]);
 const WORK_WITH_LISA_URL = "https://yogawithlisarose.com/book.html";
 
-function planLabel(priceId: string | null) {
-  if (priceId && priceId === process.env.STRIPE_PRICE_YEARLY) return "yearly plan";
-  if (priceId && priceId === process.env.STRIPE_PRICE_MONTHLY) return "monthly plan";
-  return "member";
-}
+/** Retreats shown on home, by event id. Dates and links come from src/data/events.ts. */
+const RETREAT_IDS = ["rise-and-root", "bali-aethera"];
 
-export default async function Dashboard() {
+export default async function Home() {
   const supabase = createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/sign-in?redirect=%2Fdashboard");
 
-  const { data: sub } = await supabase
-    .from("subscriptions")
-    .select("status, price_id, cancel_at_period_end")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  const isMember = !!sub && ACTIVE_STATUSES.has(sub.status);
   const name = (user.user_metadata?.name as string | undefined)?.trim();
   const firstName = name?.split(" ")[0];
 
-  const classes = await getPublicClassCatalog(supabase);
-  const suggestions = classes.filter((c) => c.available).slice(0, 3);
+  const classes = (await getPublicClassCatalog(supabase)).filter((c) => c.available);
+  const today = classes[0];
+  const more = classes.slice(1, 4);
+
+  const now = new Date().toISOString().slice(0, 10);
+  const retreats = EVENTS.filter((e) => RETREAT_IDS.includes(e.id) && e.endDateISO >= now).sort((a, b) =>
+    a.sortDateISO.localeCompare(b.sortDateISO),
+  );
 
   return (
-    <PageShell>
-      <section className="px-5 pb-10 pt-28 sm:px-6 sm:pt-32" style={{ backgroundColor: "var(--paper)" }}>
-        <div className="mx-auto max-w-[1200px]">
-          <p className="label">01 · welcome</p>
-          <h1 className="mt-3 text-3xl sm:text-4xl" style={{ color: "var(--espresso)" }}>
-            hello, beautiful{firstName ? `, ${firstName}` : ""}.
-          </h1>
-          <Link
-            href="/library"
-            className="btn-brand mt-6 inline-block rounded-full px-6 py-3"
-            style={{ backgroundColor: "var(--espresso)", color: "var(--paper)" }}
-          >
-            go to the library
-          </Link>
+    <AppShell>
+      <header className="flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-4xl sm:text-5xl">hello, beautiful.</h1>
+          <p className="mt-2" style={{ color: "var(--muted)" }}>
+            {firstName ? `Welcome back, ${firstName}. ` : ""}Ready to practice?
+          </p>
         </div>
-      </section>
+        <Link
+          href="/profile"
+          aria-label="Your profile"
+          className="flex h-14 w-14 flex-none items-center justify-center rounded-full"
+          style={{ backgroundColor: "var(--blush)" }}
+        >
+          <Art name="rose" className="h-11 w-11" />
+        </Link>
+      </header>
 
-      <section className="px-5 pb-10 sm:px-6" style={{ backgroundColor: "var(--paper)" }}>
-        <div className="mx-auto grid max-w-[1200px] gap-5 sm:grid-cols-2">
-          <div className="card-brand">
-            <p className="label">02 · your plan</p>
-            {isMember ? (
-              <>
-                <p className="mt-2 text-xl" style={{ color: "var(--espresso)" }}>
-                  {planLabel(sub?.price_id ?? null)}
-                  {sub?.cancel_at_period_end ? " · cancels at period end" : ""}
-                </p>
-                <ManagePlanButton />
-              </>
-            ) : (
-              <>
-                <p className="mt-2 text-xl" style={{ color: "var(--espresso)" }}>no active plan</p>
-                <Link
-                  href="/pricing"
-                  className="btn-brand mt-4 inline-block rounded-full px-6 py-3"
-                  style={{ backgroundColor: "var(--espresso)", color: "var(--paper)" }}
-                >
-                  see pricing
-                </Link>
-              </>
-            )}
-          </div>
-
-          <div className="card-brand" style={{ backgroundColor: "var(--wild-rose)" }}>
-            <p className="label" style={{ color: "var(--espresso)" }}>03 · community</p>
-            <p className="mt-2 text-xl" style={{ color: "var(--espresso)" }}>ways to work with me</p>
-            <p className="mt-2 text-sm" style={{ color: "var(--espresso)" }}>
-              group classes, private sessions, retreats, and corporate wellness.
-            </p>
-            <a
-              href={WORK_WITH_LISA_URL}
-              className="btn-brand mt-4 inline-block rounded-full px-6 py-3"
-              style={{ backgroundColor: "var(--espresso)", color: "var(--paper)" }}
+      <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-8">
+        {today && (
+          <section aria-label="Today's practice">
+            <Link
+              href={`/library#${today.id}`}
+              className="rise-card flex h-[340px] justify-center pt-8"
+              style={{ backgroundColor: "var(--burgundy)" }}
             >
-              book with lisa
-            </a>
-          </div>
-        </div>
-      </section>
+              <Art name="sun" className="h-44 w-44" />
+              <span className="rise-glass absolute inset-x-3 bottom-3">
+                <span className="tag block" style={{ color: "var(--latte)" }}>
+                  today · {today.durationMinutes} min
+                </span>
+                <span className="mt-1 block text-lg leading-snug" style={{ fontWeight: 500 }}>
+                  {today.title}
+                </span>
+                <span className="text-sm opacity-90">{today.level}</span>
+              </span>
+            </Link>
+          </section>
+        )}
 
-      {suggestions.length > 0 && (
-        <section className="px-5 pb-20 sm:px-6" style={{ backgroundColor: "var(--paper)" }}>
-          <div className="mx-auto max-w-[1200px]">
-            <div className="mb-5 flex items-end justify-between">
-              <div>
-                <p className="label">04 · keep practicing</p>
-                <h2 className="mt-2 text-2xl" style={{ color: "var(--espresso)" }}>a few classes to try</h2>
-              </div>
-              <Link href="/library" className="label hover:opacity-70">view the full library →</Link>
+        {more.length > 0 && (
+          <section aria-labelledby="keep-practicing">
+            <div className="flex items-baseline justify-between">
+              <h2 id="keep-practicing" className="text-2xl">keep practicing</h2>
+              <Link href="/library" className="py-2 text-sm" style={{ color: "var(--mocha)", fontWeight: 500 }}>
+                See all
+              </Link>
             </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {suggestions.map((v) => (
-                <Link key={v.id} href={`/library#${v.id}`} className="card-brand block hover:opacity-90">
-                  <p className="label">{v.durationMinutes} min · {v.level}</p>
-                  <p className="mt-2 text-lg" style={{ color: "var(--espresso)" }}>{v.title}</p>
-                </Link>
+            <ul className="mt-3 space-y-3">
+              {more.map((v) => (
+                <li key={v.id}>
+                  <Link href={`/library#${v.id}`} className="rise-row hover:bg-[var(--paper)]">
+                    <span
+                      className="flex h-[64px] w-[64px] flex-none items-center justify-center rounded-[16px]"
+                      style={{ backgroundColor: "var(--chip)" }}
+                    >
+                      <Art name={artForClass(v.style)} className="h-12 w-12" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="tag block">
+                        {v.style} · {v.durationMinutes} min
+                      </span>
+                      <span className="mt-0.5 block leading-snug" style={{ fontWeight: 500 }}>
+                        {v.title}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
+          </section>
+        )}
+      </div>
+
+      {retreats.length > 0 && (
+        <section className="mt-12" aria-labelledby="retreats">
+          <h2 id="retreats" className="text-2xl">retreats</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 sm:gap-6">
+            {retreats.map((r) => {
+              const evergreen = r.id === "bali-aethera";
+              return (
+                <a
+                  key={r.id}
+                  href={r.links[0]?.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rise-card flex h-[320px] justify-center pt-6"
+                  style={{ backgroundColor: evergreen ? "var(--evergreen)" : "var(--blush)" }}
+                >
+                  <Art name={evergreen ? "rose-blush" : "sprout"} className="h-40 w-40" />
+                  <span className="rise-glass absolute inset-x-3 bottom-3">
+                    <span className="tag block" style={{ color: "var(--latte)" }}>{r.location}</span>
+                    <span className="mt-1 block text-lg leading-snug" style={{ fontWeight: 500 }}>{r.title}</span>
+                    <span className="block text-sm opacity-90">{r.dateLabel}</span>
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </section>
       )}
-    </PageShell>
+
+      <section className="rise-card mt-12 p-6 sm:p-8" style={{ backgroundColor: "var(--paper)" }}>
+        <h2 className="text-2xl">practice with lisa</h2>
+        <p className="mt-2" style={{ color: "#5a463b" }}>
+          Group classes, private sessions, retreats, and corporate wellness.
+        </p>
+        <a href={WORK_WITH_LISA_URL} className="rise-btn mt-5 w-full sm:w-auto">
+          Book with Lisa
+        </a>
+      </section>
+    </AppShell>
   );
 }

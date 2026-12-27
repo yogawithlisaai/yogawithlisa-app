@@ -1,62 +1,40 @@
-# Design System — Yoga with Lisa (v3 — matched to live yogawithlisa.ai)
+# Rise design rules (Yoga with Lisa Rose app)
 
-This app is built as a direct extension of the real **yogawithlisa.ai** site — typography, palette,
-spacing, and component patterns were pulled from that live site's computed styles, not invented.
+Source of truth for how this app looks. It follows the approved Rise app mockup and replaces the
+older yogawithlisa.ai design (Playfair Display, Inter, black pill buttons), which is retired.
 
-## Reference values pulled from yogawithlisa.ai
-- Body background: white `#ffffff`; body text `#111111`.
-- Headings: `Playfair Display`, weight 500, tight letter-spacing (-0.5px at ~42px).
-- Body/UI font: `Inter`.
-- Logo wordmark "yoga with lisa" (lowercase): a display serif, ~48px, letter-spacing 0.96px,
-  weight 400 (the live site uses a licensed font called "amandine" — we approximate with
-  `Playfair Display` italic, the closest editorial serif available on Google Fonts).
-- Nav: transparent + white text over the dark hero image; once scrolled (or on any page without a
-  dark hero directly behind it), background becomes warm greige `#E3DDD6` with `#111111` text.
-  Mobile menu sheet background: warm off-white `#FAF8F5`.
-- Primary button (e.g. "START NOW"): solid black `#111111` background, white text, fully pill
-  (`border-radius: 9999px`), padding ~`12px 24px`, Inter, `letter-spacing: 0.3px`, ~14.4px.
-- Dark banded sections (e.g. testimonials): background `#1A1A1A`; cards within them `#242424`
-  with a hairline `1px solid rgba(255,255,255,0.07)` border, `border-radius: 20px` — no shadows.
-- Container: `max-width: 1200px`, `padding: 0 20px`.
+**Feel:** calm, warm, minimal, like morning practice. Mostly white, lots of space, one idea per
+screen. It should read as an app, not a website.
 
-## Color tokens
-- `--color-white: #ffffff` — primary page background
-- `--color-cream: #faf8f5` — warm off-white for alternating light sections / mobile menu
-- `--color-taupe: #e3ddd6` — warm greige (scrolled nav bg, secondary chip bg, subtle section tint)
-- `--color-dark: #1a1a1a` — dark banded sections + footer
-- `--color-dark-card: #242424` — card surface inside dark sections
-- `--color-ink: #111111` — primary text on light backgrounds
-- `--color-ink-soft: rgba(17,17,17,0.62)` — secondary text on light backgrounds
-- `--color-terracotta: #654b36` — warm accent, used sparingly (tag text, hover states, small accents)
-- `--color-blush: #f2e4e1` — soft tag-chip background on light sections
-- `--color-line: rgba(17,17,17,0.08)` — hairline dividers on light backgrounds
-- `--color-line-dark: rgba(255,255,255,0.07)` — hairline dividers on dark backgrounds
+## Colors (tokens in `nextjs/src/app/globals.css`)
+| Token | Hex | Use |
+|---|---|---|
+| white | #FFFFFF | App screen background |
+| `--paper` | #F8F4EF | Quiet cards |
+| `--espresso` | #3E2A20 | Text, main buttons, selected chips |
+| `--burgundy` | #7A2E3A | Hero card, active tab |
+| `--evergreen` | #253E3F | Second hero card |
+| `--wild-rose` | #CDA6A1 | Secondary button, petals |
+| `--blush` | #F3E1DE | Soft cards, avatar, badges |
+| `--latte` / `--mocha` | #D9BB9E / #8A5E45 | Small labels on dark / on light |
+| `--chip` | #F4EEE8 | Unselected chips |
 
-No pure black (`#000`) — use `#111111`/`#1a1a1a`. No drop shadows, no gradients (except the hero
-legibility scrim), no hard borders beyond the hairline patterns above.
+## Type
+- Space Grotesk Light for text. Screen and section headlines are lowercase.
+- Class names, buttons and rows use normal capitals, weight 500.
+- IBM Plex Mono, uppercase, only for tiny labels (`.tag`). Use it for facts such as
+  "yin · 12 min". No numbered section labels ("01 · library").
 
-## Typography
-- Headings + logo: `Playfair Display` (400/500/600). Italic for emphasis words (stillness,
-  MindShift, breathe...). Logo wordmark stays lowercase.
-- Body/UI: `Inter`.
+## Pieces (`.rise-*` in globals.css, components in `nextjs/src/components/rise/`)
+- `AppShell`: wraps tab screens. Phones get bottom tabs and no top bar; larger screens keep the nav.
+- `TabBar`: Home, Classes, Profile. Community joins when its page exists.
+- `.rise-card` 28px corners, `.rise-row` 22px, `.rise-btn` 18px, `.rise-chip` 14px.
+- `.rise-glass`: dark see-through panel for words over art or photos.
+- `Art`: sun, rose, rose-blush, sprout, drops, breath. Reuse them; don't redraw.
 
-## Buttons
-- Primary: `--color-ink` (near-black) background, white text, pill, Inter, small tracked-out caps
-  copy ("START NOW", "BOOK NOW" — write the copy itself in caps, don't rely on `text-transform`).
-- Secondary: transparent background, 1px border (white on dark sections, `--color-ink`/25% on
-  light sections), same text treatment.
-
-## Layout
-- Page background is white/cream by default (matches the live site's boutique-editorial feel) with
-  occasional dark `#1a1a1a` bands for emphasis (hero, footer, a features/testimonial-style band) —
-  not an all-dark app.
-- Nav is `fixed`, transparent+white only while over the dark hero on the homepage; every other
-  page (and the homepage once scrolled) uses the light `--color-taupe` nav.
-- Container ~1200px, generous side padding, editorial pacing between sections (80–140px vertical).
-
-## Imagery
-- Hero (`/brand/hero.jpg`) and founder/about (`/brand/founder.jpg`) are Lisa's real supplied
-  photos — used directly, not placeholders.
-- Any future AI-generated placeholder photo of a person for this brand: deep brown skin, natural
-  black hair worn up, lean athletic build, dark/candlelit/warm-terracotta color grading matching
-  yogawithlisa.ai's mood.
+## Rules
+- Lisa's own photos and video, or the art set. No stock photos and no AI-generated people.
+- Tap targets are at least 44px. Every list has loading, empty and error states.
+- Greeting: "hello, beautiful." Community members are "wild roses".
+- No em dashes in anything people read.
+- Never commit straight to `main`; it deploys to the live site.
