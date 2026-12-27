@@ -21,7 +21,7 @@ const durations = [
 ] as { label: string; max: number; min?: number }[];
 
 /** Offered when a free class ends: save progress, or keep going. */
-function NicePractice({ onDismiss }: { onDismiss: () => void }) {
+function NicePractice({ onDismiss, onMembership }: { onDismiss: () => void; onMembership: () => void }) {
   return (
     <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[rgba(40,26,20,0.92)] p-5 text-center">
       <p className="text-xl lowercase text-white">nice practice.</p>
@@ -31,7 +31,7 @@ function NicePractice({ onDismiss }: { onDismiss: () => void }) {
       <Link href="/sign-up?redirect=%2Flibrary" className="rise-btn rise-btn-soft w-full">
         Create a free account
       </Link>
-      <a href="#membership" className="py-2 text-sm text-white/80 underline">
+      <a href="#membership" onClick={onMembership} className="py-2 text-sm text-white/80 underline">
         or subscribe to unlock the full library
       </a>
       <button type="button" onClick={onDismiss} className="py-2 text-sm text-white/80 underline">
@@ -41,34 +41,46 @@ function NicePractice({ onDismiss }: { onDismiss: () => void }) {
   );
 }
 
-/** Tall photo card for the free vertical series; plays in place. */
-function SeriesCard({ v, onLocked }: { v: PublicClassVideo; onLocked: (title: string) => void }) {
-  const [playing, setPlaying] = useState(false);
-  const [ended, setEnded] = useState(false);
+/** Small photo tile for the free vertical series. Tapping it opens the player. */
+function SeriesCard({ v, onOpen }: { v: PublicClassVideo; onOpen: () => void }) {
+  const poster = posterUrl(v.thumbnailKey);
   return (
-    <article
+    <button
       id={v.id}
-      className="rise-card aspect-[9/16] w-[74%] max-w-[300px] flex-none scroll-mt-10 snap-center sm:w-auto sm:max-w-none sm:scroll-mt-28"
-      style={{ backgroundColor: "var(--blush)" }}
+      type="button"
+      onClick={onOpen}
+      disabled={!v.available}
+      className="w-[37%] min-w-[132px] max-w-[176px] flex-none scroll-mt-10 snap-start text-left sm:w-[176px] sm:scroll-mt-28"
     >
-      <ClassPlayer
-        v={v}
-        onPlay={() => setPlaying(true)}
-        onLocked={() => onLocked(v.title)}
-        onEnded={() => setEnded(true)}
-      />
-      {!playing && (
-        <div className="rise-glass pointer-events-none absolute inset-x-3 bottom-3 z-10">
-          <p className="tag" style={{ color: "var(--latte)" }}>
-            {v.durationMinutes} min · {v.level}
-          </p>
-          <h3 className="mt-1 text-base normal-case leading-snug" style={{ fontWeight: 500 }}>
-            {v.title}
-          </h3>
-        </div>
-      )}
-      {ended && <NicePractice onDismiss={() => setEnded(false)} />}
-    </article>
+      <span
+        className="relative flex aspect-[9/16] items-center justify-center overflow-hidden rounded-[22px]"
+        style={{ backgroundColor: "var(--blush)" }}
+      >
+        <Art name={artForClass(v.style)} className="w-3/5" />
+        {poster && (
+          <img
+            src={poster}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+          />
+        )}
+        <span
+          aria-hidden="true"
+          className="absolute bottom-2.5 right-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-white/90"
+        >
+          <svg width="12" height="14" viewBox="0 0 18 20" fill="var(--espresso)">
+            <path d="M17 10L0.5 19.5V0.5L17 10Z" />
+          </svg>
+        </span>
+      </span>
+      <span className="tag mt-2.5 block">{v.durationMinutes} min</span>
+      <span className="mt-0.5 block text-sm leading-snug" style={{ fontWeight: 500 }}>
+        {v.title.replace(/^Grounded Mornings,\s*/, "")}
+      </span>
+    </button>
   );
 }
 
@@ -140,6 +152,8 @@ function ClassDialog({
   onLocked: (title: string) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [ended, setEnded] = useState(false);
+  const vertical = v.format === "vertical";
   useEffect(() => {
     const el = ref.current;
     if (el && !el.open) el.showModal();
@@ -152,7 +166,7 @@ function ClassDialog({
         if (e.target === ref.current) ref.current?.close();
       }}
       aria-labelledby="class-dialog-title"
-      className="m-0 mt-auto w-full max-w-none rounded-t-[28px] bg-white p-0 text-[var(--espresso)] backdrop:bg-[rgba(40,26,20,0.6)] sm:m-auto sm:max-w-3xl sm:rounded-[28px]"
+      className="m-0 mt-auto max-h-[94dvh] w-full max-w-none overflow-y-auto rounded-t-[28px] bg-white p-0 text-[var(--espresso)] backdrop:bg-[rgba(40,26,20,0.6)] sm:m-auto sm:max-w-3xl sm:rounded-[28px]"
     >
       <div className="p-4 pb-8 sm:p-6">
         <div className="mb-3 flex justify-end">
@@ -164,8 +178,19 @@ function ClassDialog({
             Close
           </button>
         </div>
-        <div className="relative aspect-video overflow-hidden rounded-[22px]" style={{ backgroundColor: "var(--blush)" }}>
-          <ClassPlayer v={v} autoStart onLocked={() => onLocked(v.title)} />
+        <div
+          className={`relative mx-auto overflow-hidden rounded-[22px] ${
+            vertical ? "aspect-[9/16] h-[min(62dvh,560px)]" : "aspect-video"
+          }`}
+          style={{ backgroundColor: "var(--blush)" }}
+        >
+          <ClassPlayer
+            v={v}
+            autoStart
+            onLocked={() => onLocked(v.title)}
+            onEnded={v.featured ? () => setEnded(true) : undefined}
+          />
+          {ended && <NicePractice onDismiss={() => setEnded(false)} onMembership={() => ref.current?.close()} />}
         </div>
         <p className="tag mt-5">
           {v.style} · {v.durationMinutes} min · {v.level}
@@ -307,16 +332,16 @@ export default function Classes() {
                   free
                 </span>
               </div>
-              <div className="-mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+              <div className="-mx-5 mt-4 flex snap-x scroll-pl-5 gap-3 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:gap-5 sm:scroll-pl-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
                 {isLoading
                   ? Array.from({ length: 3 }).map((_, i) => (
                       <div
                         key={i}
-                        className="rise-card aspect-[9/16] w-[74%] max-w-[300px] flex-none animate-pulse sm:w-auto sm:max-w-none"
+                        className="aspect-[9/16] w-[37%] min-w-[132px] max-w-[176px] flex-none animate-pulse rounded-[22px] sm:w-[176px]"
                         style={{ backgroundColor: "var(--chip)" }}
                       />
                     ))
-                  : featured.map((v) => <SeriesCard key={v.id} v={v} onLocked={handleLocked} />)}
+                  : featured.map((v) => <SeriesCard key={v.id} v={v} onOpen={() => setOpenClass(v)} />)}
               </div>
               <FreeSeriesEmailCapture />
             </section>

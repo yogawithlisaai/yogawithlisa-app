@@ -28,13 +28,11 @@ export function ClassPlayer({
   v,
   onLocked,
   onEnded,
-  onPlay,
   autoStart = false,
 }: {
   v: PublicClassVideo;
   onLocked?: () => void;
   onEnded?: () => void;
-  onPlay?: () => void;
   /** Start as soon as this mounts. Only for a player opened by the visitor's own tap. */
   autoStart?: boolean;
 }) {
@@ -78,7 +76,6 @@ export function ClassPlayer({
   async function handlePlay() {
     if (playback || status === "loading") return;
     setStatus("loading");
-    onPlay?.();
     try {
       const res = await fetch(`/api/classes/${v.id}/video-url`);
       if (res.status === 401 || res.status === 403) {

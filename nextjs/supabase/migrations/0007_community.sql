@@ -115,7 +115,8 @@ create trigger community_posts_rate before insert on public.community_posts
 create trigger community_comments_rate before insert on public.community_comments
   for each row execute function private.community_rate_limit();
 
-revoke all on all functions in schema private from public;
+revoke all on function private.community_is_host(), private.community_can_post(),
+  private.community_is_blocked(uuid), private.community_rate_limit() from public;
 grant execute on function private.community_is_host(), private.community_can_post(),
   private.community_is_blocked(uuid) to authenticated;
 

@@ -123,6 +123,7 @@ function JoinCard({ userId, suggested, onJoined }: { userId: string; suggested: 
         <li>Share your own experience, not medical advice.</li>
         <li>What members share here stays here.</li>
         <li>No spam or selling.</li>
+        <li>Members are 18 or older.</li>
       </ul>
       <label className="mt-5 flex min-h-[44px] items-center gap-3">
         <input
