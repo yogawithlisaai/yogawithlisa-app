@@ -15,7 +15,7 @@ const icon = {
   "aria-hidden": true,
 } as const;
 
-/** Add Community here once /community exists. Never list a tab that has no page behind it. */
+/** Never list a tab that has no page behind it. */
 const TABS = [
   {
     href: "/dashboard",
@@ -33,6 +33,17 @@ const TABS = [
       <svg {...icon}>
         <circle cx="12" cy="4.5" r="2.2" fill="currentColor" stroke="none" />
         <path d="M12 8V14M12 10L6.5 13.5M12 10L17.5 13.5M4.5 19Q12 14.5 19.5 19" />
+      </svg>
+    ),
+  },
+  {
+    href: "/community",
+    label: "Community",
+    icon: (
+      <svg {...icon}>
+        <circle cx="9" cy="9" r="3.5" />
+        <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 13c2.5 0 4.5 2 4.5 4.5" />
+        <circle cx="17" cy="8" r="2.5" />
       </svg>
     ),
   },

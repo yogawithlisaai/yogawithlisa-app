@@ -1,4 +1,7 @@
-# Rise design rules (Yoga with Lisa Rose app)
+# Rise design rules
+
+The app is called **rise by yoga with lisa rose** (`Wordmark`). Legal pages, billing terms and emails keep
+"Yoga with Lisa Rose", the business name.
 
 Source of truth for how this app looks. It follows the approved Rise app mockup and replaces the
 older yogawithlisa.ai design (Playfair Display, Inter, black pill buttons), which is retired.
@@ -27,7 +30,8 @@ screen. It should read as an app, not a website.
 
 ## Pieces (`.rise-*` in globals.css, components in `nextjs/src/components/rise/`)
 - `AppShell`: wraps tab screens. Phones get bottom tabs and no top bar; larger screens keep the nav.
-- `TabBar`: Home, Classes, Profile. Community joins when its page exists.
+- `TabBar`: Home, Classes, Community, Profile.
+- `Sheet`: bottom sheet for forms, comments and menus.
 - `.rise-card` 28px corners, `.rise-row` 22px, `.rise-btn` 18px, `.rise-chip` 14px.
 - `.rise-glass`: dark see-through panel for words over art or photos.
 - `Art`: sun, rose, rose-blush, sprout, drops, breath. Reuse them; don't redraw.

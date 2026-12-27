@@ -37,7 +37,7 @@ export function MembershipSection({ lockedClassTitle }: { lockedClassTitle?: str
         )}
         <Art name="sun" className="mx-auto w-28" />
         <h2 className="mt-2 text-3xl sm:text-4xl" style={{ color: "var(--paper)" }}>
-          join yoga with lisa rose
+          join rise
         </h2>
 
         <ul className="mx-auto mt-8 max-w-sm space-y-3 text-left">
