@@ -37,6 +37,15 @@ const TABS = [
     ),
   },
   {
+    href: "/retreats",
+    label: "Retreats",
+    icon: (
+      <svg {...icon} fill="currentColor" stroke="none">
+        <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.500z" />
+      </svg>
+    ),
+  },
+  {
     href: "/community",
     label: "Community",
     icon: (
@@ -74,7 +83,7 @@ export function TabBar() {
             key={tab.href}
             href={tab.href}
             aria-current={active ? "page" : undefined}
-            className="flex min-h-[44px] min-w-[72px] flex-col items-center justify-center gap-1 text-[11px]"
+            className="flex min-h-[44px] min-w-[62px] flex-col items-center justify-center gap-1 text-[11px]"
             style={{ color: active ? "var(--burgundy)" : "var(--muted)", fontWeight: active ? 500 : 400 }}
           >
             {tab.icon}

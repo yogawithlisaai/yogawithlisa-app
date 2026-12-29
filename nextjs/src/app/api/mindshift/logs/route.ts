@@ -1,9 +1,10 @@
 import { createClient } from "@/lib/supabase/server";
 import { computeStreaks } from "@/lib/mindshift/streaks";
-import { isoDate, mapPracticeLog } from "@/lib/rows";
+import { resolveToday } from "@/lib/dates";
+import { mapPracticeLog } from "@/lib/rows";
 import { isActiveMember } from "@/lib/membership";
 
-export async function GET() {
+export async function GET(req: Request) {
   const supabase = createClient();
   const {
     data: { user },
@@ -22,7 +23,10 @@ export async function GET() {
   if (error) return Response.json({ message: error.message }, { status: 500 });
 
   const logs = (data ?? []).map(mapPracticeLog);
-  const streaks = computeStreaks(logs.map((l) => l.date));
+  const streaks = computeStreaks(
+    logs.map((l) => l.date),
+    resolveToday(new URL(req.url).searchParams.get("today")),
+  );
   return Response.json({ logs, streaks });
 }
 
@@ -41,7 +45,7 @@ export async function POST(req: Request) {
     .from("practice_logs")
     .insert({
       user_id: user.id,
-      date: body.date ?? isoDate(new Date()),
+      date: resolveToday(body.date),
       class_title: body.classTitle ?? null,
       style: body.style ?? null,
       duration_minutes: body.durationMinutes ?? null,

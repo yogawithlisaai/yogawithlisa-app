@@ -120,7 +120,7 @@ export const privacyPolicySections: PrivacyPolicySection[] = [
         heading: "Practice and Wellness Content You Create",
         blocks: [
           p(
-            "If you use MindShift, our practice journal, we store the entries, reflections, and practice logs you choose to create, along with the dates and times you created them. You control this content and can delete individual entries or your entire account at any time.",
+            "If you use the Rise practice guide and journal (also called MindShift), we store the entries, reflections, and practice logs you choose to create, along with the dates and times you created them. You control this content and can delete individual entries or your entire account at any time.",
           ),
         ],
       },
@@ -194,7 +194,7 @@ export const privacyPolicySections: PrivacyPolicySection[] = [
             "Vercel hosts our member platform and processes standard server request information, including IP addresses.",
             "Cloudflare stores and delivers our class video files and images.",
             "Mux stores and streams some of our member class videos.",
-            "Anthropic processes the messages you send within MindShift in order to generate responses. Your messages are sent to Anthropic's API to produce a reply and are not used to train their models.",
+            "Anthropic processes the messages you send to Rise, our practice guide (also called MindShift), in order to generate responses. When Rise looks at your recent practice to answer you, your practice logs, including mood and notes, are sent too. Your messages are sent to Anthropic's API to produce a reply and are not used to train their models.",
             "Email and messaging providers deliver account confirmations, password resets, and, where you have opted in, reminders and updates.",
             "Scheduling and payment providers handle session bookings and process payments. We do not store full payment card numbers on our systems.",
           ]),

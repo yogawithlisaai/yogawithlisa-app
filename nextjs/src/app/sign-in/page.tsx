@@ -3,7 +3,7 @@
 import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { PageShell } from "@/components/page-shell";
+import { AuthShell } from "@/components/rise/auth-shell";
 import { GoogleLogo } from "@/components/google-logo";
 import { createClient } from "@/lib/supabase/client";
 
@@ -18,7 +18,7 @@ export default function SignIn() {
 function SignInForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectTo = searchParams.get("redirect") || "/library#free-1";
+  const redirectTo = searchParams.get("redirect") || "/dashboard";
   const supabase = useMemo(() => createClient(), []);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -56,23 +56,17 @@ function SignInForm() {
   }
 
   return (
-    <PageShell>
-      <section className="flex min-h-[92vh] items-center justify-center bg-[var(--color-cream)] px-6 pt-24">
-        <div className="w-full max-w-md">
-          <p className="label text-center">01 · sign in</p>
-          <h1 className="mt-3 text-center text-3xl text-[var(--color-ink)] sm:text-4xl">welcome back</h1>
-          <p className="mt-2 text-center text-[var(--color-ink-soft)]">Sign in to pick up your practice where you left off.</p>
-
-          <div className="mt-9 rounded-[20px] border border-[var(--color-line)] p-8" style={{ backgroundColor: "var(--paper)" }}>
+    <AuthShell title="welcome back" intro="Pick up your practice where you left off.">
+          <div className="mt-8">
             <button
               type="button"
               onClick={handleGoogleSignIn}
               disabled={googleLoading || loading}
-              className="btn-brand flex w-full items-center justify-center gap-3 rounded-full border border-[var(--color-line)] px-6 py-3 hover:opacity-90 disabled:opacity-60"
-              style={{ backgroundColor: "var(--paper)", color: "var(--color-ink)" }}
+              className="rise-btn w-full gap-3 border border-[var(--color-line)] disabled:opacity-60"
+              style={{ backgroundColor: "#fff", color: "var(--espresso)" }}
             >
               <GoogleLogo />
-              {googleLoading ? "redirecting..." : "continue with google"}
+              {googleLoading ? "Redirecting…" : "Continue with Google"}
             </button>
 
             <div className="my-6 flex items-center gap-4">
@@ -83,33 +77,36 @@ function SignInForm() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">Email</label>
+                <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">Email</label>
                 <input
+                  id="email"
+                  autoComplete="email"
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--color-line)] bg-transparent px-4 py-2.5 text-sm text-[var(--color-ink)]"
+                  className="w-full rounded-[18px] border border-[var(--color-line)] bg-white px-4 py-3 text-base text-[var(--color-ink)]"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">Password</label>
+                <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">Password</label>
                 <input
+                  id="password"
+                  autoComplete="current-password"
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--color-line)] bg-transparent px-4 py-2.5 text-sm text-[var(--color-ink)]"
+                  className="w-full rounded-[18px] border border-[var(--color-line)] bg-white px-4 py-3 text-base text-[var(--color-ink)]"
                 />
               </div>
               {error && <p className="text-sm text-[#a4453a]">{error}</p>}
               <button
                 type="submit"
                 disabled={loading || googleLoading}
-                className="btn-brand w-full rounded-full px-6 py-3 hover:opacity-90 disabled:opacity-60"
-                style={{ backgroundColor: "var(--espresso)", color: "var(--paper)" }}
+                className="rise-btn w-full disabled:opacity-60"
               >
-                {loading ? "signing in..." : "sign in"}
+                {loading ? "Signing in…" : "Sign in"}
               </button>
             </form>
           </div>
@@ -123,8 +120,6 @@ function SignInForm() {
               Create an account
             </Link>
           </p>
-        </div>
-      </section>
-    </PageShell>
+    </AuthShell>
   );
 }

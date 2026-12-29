@@ -9,7 +9,10 @@ import { createClient } from "@/lib/supabase/server";
 const ACTIVE_STATUSES = new Set(["trialing", "active"]);
 
 const ROWS = [
+  { label: "My practice streak", href: "/practice" },
+  { label: "Saved classes", href: "/library?tab=saved" },
   { label: "Recipes", href: "/recipes" },
+  { label: "Practice reminders", href: "/reminders" },
   { label: "Email preferences", href: "/email-preferences" },
   { label: "Ways to work with me", href: "https://yogawithlisarose.com/book.html" },
 ];
@@ -82,6 +85,13 @@ export default async function Profile() {
               </Link>
             </li>
           ))}
+          <li
+            className="flex min-h-[56px] items-center justify-between border-b px-1"
+            style={{ borderColor: "var(--hairline)", color: "var(--muted)" }}
+          >
+            Connected devices
+            <span className="tag">coming soon</span>
+          </li>
           <li><SignOutRow /></li>
         </ul>
       </div>

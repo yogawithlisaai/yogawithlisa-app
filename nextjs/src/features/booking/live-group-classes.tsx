@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { CLASS_SCHEDULE as ROWS, type ScheduledClass as ClassRow } from "@/data/schedule";
 
 /**
- * The "Find a Class" panel on /book. Schedule is hand-maintained in ROWS
- * below — update it directly when Lisa's schedule changes. Each row needs
+ * The "Find a Class" panel on /book. Schedule is hand-maintained in
+ * src/data/schedule.ts — update it directly when Lisa's schedule changes. Each row needs
  * a `dateISO` ("YYYY-MM-DD") alongside the human-readable `date` string;
  * rows are auto-sorted soonest-first by dateISO and anything already past
  * is dropped automatically, so there's no need to keep ROWS in date order
@@ -13,35 +14,6 @@ import { useRef, useState } from "react";
  * since every row below links out to the studio's own booking flow or is
  * a restricted-audience session with no signup link at all.
  */
-
-type ClassRow = {
-  id: string;
-  date: string;
-  dateISO: string;
-  time: string;
-  className: string;
-  location: string;
-  cta: { type: "modal" } | { type: "link"; href: string } | { type: "text"; label: string };
-};
-
-const SPORTS_BASEMENT_URL =
-  "https://shop.sportsbasement.com/blogs/community-spaces/community-room-1?srsltid=AfmBOop6RwgBJOVRhL-YJSWCV4j3HMgC6K4FyqqtrUtuEIL3VxScBP44";
-
-// Updated 2026-11-23. Sports Basement dates skip Nov 5 (traveling), Nov 26
-// (Thanksgiving), Dec 24 and Dec 31 (holidays).
-const ROWS: ClassRow[] = [
-  { id: "sb-dec3", date: "Thursday, December 3rd", dateISO: "2026-12-03", time: "5:00 PM PT", className: "Vinyasa Flow", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
-  { id: "sb-dec10", date: "Thursday, December 10th", dateISO: "2026-12-10", time: "5:00 PM PT", className: "Vinyasa Flow", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
-  { id: "sb-dec17", date: "Thursday, December 17th", dateISO: "2026-12-17", time: "5:00 PM PT", className: "Vinyasa Flow", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
-
-  { id: "sb-jan7", date: "Thursday, January 7th", dateISO: "2027-01-07", time: "5:00 PM PT", className: "Vinyasa Flow", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
-  { id: "sb-jan14", date: "Thursday, January 14th", dateISO: "2027-01-14", time: "5:00 PM PT", className: "Vinyasa Flow", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
-  { id: "sb-jan21", date: "Thursday, January 21st", dateISO: "2027-01-21", time: "5:00 PM PT", className: "Vinyasa Flow", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
-  { id: "sb-jan28", date: "Thursday, January 28th", dateISO: "2027-01-28", time: "5:00 PM PT", className: "Vinyasa Flow", location: "Sports Basement Berkeley", cta: { type: "link", href: SPORTS_BASEMENT_URL } },
-
-  // Wellness talk, not a yoga class — no liability-waiver signup modal applies.
-  { id: "alchemy-dec6", date: "Sunday, December 6th", dateISO: "2026-12-06", time: "4:00 PM PT", className: "Gut-Brain Axis Wellness Talk", location: "Alchemy Springs, 939 Post St, San Francisco, CA 94109", cta: { type: "link", href: "https://luma.com/alchemy-x8ex" } },
-];
 
 function todayISO(): string {
   const d = new Date();

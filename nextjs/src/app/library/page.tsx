@@ -9,6 +9,9 @@ import { AppShell } from "@/components/rise/app-shell";
 import { Art, artForClass } from "@/components/rise/art";
 import { FreeSeriesEmailCapture } from "@/components/free-series-email-capture";
 import { useMembership } from "@/lib/use-membership";
+import { localToday } from "@/lib/dates";
+import { upcomingSessions } from "@/lib/upcoming";
+import { useSavedClasses } from "@/lib/use-saved-classes";
 import { useStartTrial } from "@/lib/use-start-trial";
 import { posterUrl, type PublicClassVideo } from "@/lib/classes-client";
 
@@ -26,7 +29,7 @@ function NicePractice({ onDismiss, onMembership }: { onDismiss: () => void; onMe
     <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[rgba(40,26,20,0.92)] p-5 text-center">
       <p className="text-xl lowercase text-white">nice practice.</p>
       <p className="text-sm text-white/80">
-        Create a free account to save your streak and keep going with the series.
+        Create a free account to save classes and join the community.
       </p>
       <Link href="/sign-up?redirect=%2Flibrary" className="rise-btn rise-btn-soft w-full">
         Create a free account
@@ -84,25 +87,18 @@ function SeriesCard({ v, onOpen }: { v: PublicClassVideo; onOpen: () => void }) 
   );
 }
 
-/** One class in the library list. Tapping it opens the player. */
+/** One class in the library list. Tapping it opens the class page. */
 function ClassRow({
   v,
   locked,
-  onOpen,
 }: {
   v: PublicClassVideo;
   locked: boolean;
-  onOpen: () => void;
 }) {
   const poster = posterUrl(v.thumbnailKey);
   return (
     <li id={v.id} className="scroll-mt-10 sm:scroll-mt-28">
-      <button
-        type="button"
-        onClick={onOpen}
-        disabled={!v.available}
-        className="rise-row h-full transition-colors enabled:hover:bg-[var(--paper)]"
-      >
+      <Link href={`/library/${v.id}`} className="rise-row h-full transition-colors hover:bg-[var(--paper)]">
         <span
           className="relative flex h-[76px] w-[76px] flex-none items-center justify-center overflow-hidden rounded-[16px]"
           style={{ backgroundColor: "var(--chip)" }}
@@ -136,8 +132,100 @@ function ClassRow({
             <span className="sr-only">Members only</span>
           </span>
         )}
-      </button>
+      </Link>
     </li>
+  );
+}
+
+/** Lisa's in-person classes and events. */
+function LiveSessions() {
+  const sessions = upcomingSessions(localToday());
+  if (sessions.length === 0) return <p className="mt-6">No live classes on the calendar yet. Check back soon.</p>;
+  return (
+    <section className="mt-6" aria-label="Live with Lisa">
+      <p style={{ color: "var(--muted)" }}>Practice in person with Lisa.</p>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        {sessions.map((s) => (
+          <li key={s.id} className="rise-row">
+            <span
+              className="flex h-[76px] w-[76px] flex-none items-center justify-center self-start rounded-[16px]"
+              style={{ backgroundColor: "var(--evergreen)" }}
+            >
+              <Art name="breath" className="h-14 w-14" />
+            </span>
+            <span className="min-w-0 flex-1 text-sm">
+              <span className="block text-base leading-snug" style={{ fontWeight: 500 }}>{s.title}</span>
+              <span className="mt-1 block">{s.when}</span>
+              <span className="block" style={{ color: "var(--muted)" }}>{s.location}</span>
+              {s.href && (
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[44px] items-center underline"
+                  style={{ color: "var(--burgundy)", fontWeight: 500 }}
+                >
+                  Save my spot<span className="sr-only"> for {s.title}, {s.when}</span>
+                </a>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function SavedClasses({ videos, loading, isMember }: { videos: PublicClassVideo[]; loading: boolean; isMember: boolean }) {
+  const { signedIn, sessionPending, ids, isLoading, isError, refetch } = useSavedClasses();
+  if (sessionPending || isLoading || loading) return <ul className="mt-6"><RowSkeleton /></ul>;
+  if (!signedIn) {
+    return (
+      <div className="rise-card mt-6 p-8 text-center" style={{ backgroundColor: "var(--paper)" }}>
+        <p>Sign in to keep the classes you love in one place.</p>
+        <Link href="/sign-in?redirect=%2Flibrary%3Ftab%3Dsaved" className="rise-btn mt-5">Sign in</Link>
+      </div>
+    );
+  }
+  if (isError) {
+    return (
+      <div className="rise-card mt-6 p-8 text-center" style={{ backgroundColor: "var(--paper)" }}>
+        <p>Your saved classes didn&rsquo;t load.</p>
+        <button type="button" className="rise-btn mt-5" onClick={() => refetch()}>Try again</button>
+      </div>
+    );
+  }
+  const saved = ids.flatMap((id) => videos.find((v) => v.id === id) ?? []);
+  if (saved.length === 0) {
+    return (
+      <div className="rise-card mt-6 p-8 text-center" style={{ backgroundColor: "var(--paper)" }}>
+        <Art name="rose" className="mx-auto w-20" />
+        <p className="mt-3">Nothing saved yet. Open a class and tap Save.</p>
+      </div>
+    );
+  }
+  return (
+    <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+      {saved.map((v) => <ClassRow key={v.id} v={v} locked={!v.isFree && !isMember} />)}
+    </ul>
+  );
+}
+
+/** Big art card at the top of For you. */
+function FeatureCard({ v }: { v: PublicClassVideo }) {
+  return (
+    <Link
+      href={`/library/${v.id}`}
+      className="rise-card mt-6 flex h-[320px] justify-center pt-6"
+      style={{ backgroundColor: "var(--blush)" }}
+    >
+      <Art name="rose" className="h-48 w-48" />
+      <span className="rise-glass absolute inset-x-3 bottom-3 !p-4">
+        <span className="tag block" style={{ color: "var(--latte)" }}>{v.style} · {v.durationMinutes} min</span>
+        <span className="mt-1 block text-lg leading-snug" style={{ fontWeight: 500 }}>{v.title}</span>
+        <span className="mt-1 block text-sm opacity-90">with Lisa{v.level ? ` · ${v.level}` : ""}</span>
+      </span>
+    </Link>
   );
 }
 
@@ -220,7 +308,23 @@ function RowSkeleton() {
   );
 }
 
+const TABS = [
+  { id: "for-you", label: "For you" },
+  { id: "live", label: "Live" },
+  { id: "saved", label: "Saved" },
+] as const;
+type Tab = (typeof TABS)[number]["id"];
+
 export default function Classes() {
+  const [tab, setTab] = useState<Tab>("for-you");
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("tab");
+    if (TABS.some((t) => t.id === wanted)) setTab(wanted as Tab);
+  }, []);
+  function openTab(next: Tab) {
+    setTab(next);
+    window.history.replaceState(null, "", next === "for-you" ? "/library" : `/library?tab=${next}`);
+  }
   const [level, setLevel] = useState("All");
   const [style, setStyle] = useState("All");
   const [duration, setDuration] = useState(durations[0]);
@@ -264,6 +368,9 @@ export default function Classes() {
   // The library grid below shows everything else; the featured free series already has its own
   // section above, so it isn't repeated here.
   const libraryVideos = allVideos.filter((v) => !v.featured);
+  // Prefer a calming class anyone can play.
+  const playable = libraryVideos.filter((v) => v.available && v.isFree);
+  const spotlight = playable.find((v) => /yin|restor/i.test(v.style ?? "")) ?? playable[0];
   const styles = Array.from(new Set(libraryVideos.map((v) => v.style).filter(Boolean)));
 
   // Links such as /library#vin-1 point at classes that only exist once the list has loaded, so the
@@ -298,7 +405,7 @@ export default function Classes() {
         <div>
           <h1 className="text-4xl sm:text-5xl">classes</h1>
           <p className="mt-2 max-w-md" style={{ color: "var(--muted)" }}>
-            Practice on your time. Start with the free series, no account needed.
+            Breath, movement and rest, grounded in neuroscience.
           </p>
         </div>
         {!membershipPending && !session && (
@@ -311,7 +418,19 @@ export default function Classes() {
         )}
       </header>
 
-      {isError ? (
+      <div className="mt-6 flex gap-2" role="group" aria-label="Show">
+        {TABS.map((t) => (
+          <button key={t.id} type="button" aria-pressed={tab === t.id} onClick={() => openTab(t.id)} className="rise-chip">
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "live" ? (
+        <LiveSessions />
+      ) : tab === "saved" ? (
+        <SavedClasses videos={allVideos} loading={isLoading} isMember={isMember} />
+      ) : isError ? (
         <div className="rise-card mt-8 p-8 text-center" style={{ backgroundColor: "var(--paper)" }}>
           <Art name="breath" className="mx-auto w-20" />
           <p className="mt-3">Classes didn&rsquo;t load. Check your connection and try again.</p>
@@ -321,6 +440,7 @@ export default function Classes() {
         </div>
       ) : (
         <>
+          {spotlight && <FeatureCard v={spotlight} />}
           {(isLoading || featured.length > 0) && (
             <section className="mt-8" aria-labelledby="free-series">
               <div className="flex items-baseline justify-between">
@@ -397,7 +517,6 @@ export default function Classes() {
                       key={v.id}
                       v={v}
                       locked={!v.isFree && !isMember && !membershipPending}
-                      onOpen={() => setOpenClass(v)}
                     />
                   ))}
             </ul>
@@ -428,7 +547,7 @@ export default function Classes() {
         </>
       )}
 
-      {!isMember && !membershipPending && (
+      {tab === "for-you" && !isMember && !membershipPending && (
         <div className="mt-12">
           <MembershipSection lockedClassTitle={lockedClassTitle} />
         </div>

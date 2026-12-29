@@ -34,6 +34,9 @@ export function Nav() {
           <Link href="/library" className="label hover:opacity-70">
             classes
           </Link>
+          <Link href="/retreats" className="label hover:opacity-70">
+            retreats
+          </Link>
           <Link href="/pricing" className="label hover:opacity-70">
             pricing
           </Link>
@@ -82,6 +85,9 @@ export function Nav() {
         <div className="border-t lg:hidden" style={{ borderColor: "var(--line)", backgroundColor: "var(--sand)" }}>
           <Link href="/library" onClick={() => setMenuOpen(false)} className="label block px-5 py-3">
             classes
+          </Link>
+          <Link href="/retreats" onClick={() => setMenuOpen(false)} className="label block px-5 py-3">
+            retreats
           </Link>
           <Link href="/pricing" onClick={() => setMenuOpen(false)} className="label block px-5 py-3">
             pricing

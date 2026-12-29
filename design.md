@@ -30,13 +30,21 @@ screen. It should read as an app, not a website.
 
 ## Pieces (`.rise-*` in globals.css, components in `nextjs/src/components/rise/`)
 - `AppShell`: wraps tab screens. Phones get bottom tabs and no top bar; larger screens keep the nav.
-- `TabBar`: Home, Classes, Community, Profile.
+- `TabBar`: Home, Classes, Retreats, Community, Profile.
+- `AuthShell`: sign in and join.
+- `TalkToRise`: Home's chat (MindShift). What the guide looks up shows as cards that open real screens.
+- `StreakCard`, `LogPracticeForm`, `BreathSheet`: streak, logging and box breathing.
 - `Sheet`: bottom sheet for forms, comments and menus.
 - `.rise-card` 28px corners, `.rise-row` 22px, `.rise-btn` 18px, `.rise-chip` 14px.
 - `.rise-glass`: dark see-through panel for words over art or photos.
 - `Art`: sun, rose, rose-blush, sprout, drops, breath. Reuse them; don't redraw.
 
+## Where facts live
+- Retreats: `nextjs/src/data/retreats.ts` (Bali details) and `events.ts` (dates and links).
+- In-person classes: `nextjs/src/data/schedule.ts`.
+
 ## Rules
+- Never show data the app doesn't have. No sleep or heart rate until a device is really connected.
 - Lisa's own photos and video, or the art set. No stock photos and no AI-generated people.
 - Tap targets are at least 44px. Every list has loading, empty and error states.
 - Greeting: "hello, beautiful." Community members are "wild roses".

@@ -3,7 +3,7 @@
 import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { PageShell } from "@/components/page-shell";
+import { AuthShell } from "@/components/rise/auth-shell";
 import { GoogleLogo } from "@/components/google-logo";
 import { createClient } from "@/lib/supabase/client";
 import { postJson } from "@/lib/fetch-json";
@@ -20,7 +20,7 @@ export default function SignUp() {
 function SignUpForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectTo = searchParams.get("redirect") || "/library#free-1";
+  const redirectTo = searchParams.get("redirect") || "/dashboard";
   const intent = searchParams.get("intent"); // "trial" when arriving from a Start Trial button
   const plan = searchParams.get("plan") === "yearly" ? "yearly" : "monthly";
   const isTrial = intent === "trial";
@@ -103,19 +103,15 @@ function SignUpForm() {
   }
 
   return (
-    <PageShell>
-      <section className="flex min-h-[92vh] items-center justify-center bg-[var(--color-cream)] px-6 pt-24 pb-16">
-        <div className="w-full max-w-md">
-          <p className="label text-center">01 · sign up</p>
-          <h1 className="mt-3 text-center text-3xl text-[var(--color-ink)] sm:text-4xl">
-            {isTrial ? "start your 7-day trial" : "start your practice"}
-          </h1>
-          <p className="mt-2 text-center text-[var(--color-ink-soft)]">
-            {isTrial
-              ? "Create your account to begin. This is for the paid membership, not a free account."
-              : "Create a free account to save your logs, streaks, and check-ins."}
-          </p>
-
+    <AuthShell
+      title={isTrial ? "start your 7-day trial" : "join the wild roses"}
+      intro={
+        isTrial
+          ? "Create your account to begin. This is for the paid membership, not a free account."
+          : "Create a free account to save classes and join the community."
+      }
+    >
+          {isTrial && (
           <div
             className="mt-6 rounded-[20px] border border-[var(--color-line)] p-5 text-sm text-[var(--color-ink-soft)]"
             style={{ backgroundColor: "var(--paper)" }}
@@ -136,17 +132,18 @@ function SignUpForm() {
               instead, no account needed.
             </p>
           </div>
+          )}
 
-          <div className="mt-6 rounded-[20px] border border-[var(--color-line)] p-8" style={{ backgroundColor: "var(--paper)" }}>
+          <div className="mt-6">
             <button
               type="button"
               onClick={handleGoogleSignIn}
               disabled={googleLoading || loading}
-              className="btn-brand flex w-full items-center justify-center gap-3 rounded-full border border-[var(--color-line)] px-6 py-3 hover:opacity-90 disabled:opacity-60"
-              style={{ backgroundColor: "var(--paper)", color: "var(--color-ink)" }}
+              className="rise-btn w-full gap-3 border border-[var(--color-line)] disabled:opacity-60"
+              style={{ backgroundColor: "#fff", color: "var(--espresso)" }}
             >
               <GoogleLogo />
-              {googleLoading ? "redirecting..." : "continue with google"}
+              {googleLoading ? "Redirecting…" : "Continue with Google"}
             </button>
 
             <div className="my-6 flex items-center gap-4">
@@ -157,35 +154,41 @@ function SignUpForm() {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">Name</label>
+                <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">Name</label>
                 <input
+                  id="name"
+                  autoComplete="name"
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--color-line)] bg-transparent px-4 py-2.5 text-sm text-[var(--color-ink)]"
+                  className="w-full rounded-[18px] border border-[var(--color-line)] bg-white px-4 py-3 text-base text-[var(--color-ink)]"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">Email</label>
+                <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">Email</label>
                 <input
+                  id="email"
+                  autoComplete="email"
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--color-line)] bg-transparent px-4 py-2.5 text-sm text-[var(--color-ink)]"
+                  className="w-full rounded-[18px] border border-[var(--color-line)] bg-white px-4 py-3 text-base text-[var(--color-ink)]"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">Password</label>
+                <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">Password</label>
                 <input
+                  id="password"
+                  autoComplete="new-password"
                   type="password"
                   required
                   minLength={PASSWORD_MIN_LENGTH}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   onFocus={() => setPasswordFocused(true)}
-                  className="w-full rounded-xl border border-[var(--color-line)] bg-transparent px-4 py-2.5 text-sm text-[var(--color-ink)]"
+                  className="w-full rounded-[18px] border border-[var(--color-line)] bg-white px-4 py-3 text-base text-[var(--color-ink)]"
                 />
                 {passwordFocused && <PasswordChecklist password={password} />}
               </div>
@@ -211,10 +214,9 @@ function SignUpForm() {
               <button
                 type="submit"
                 disabled={loading || googleLoading || !passwordValid}
-                className="btn-brand w-full rounded-full px-6 py-3 hover:opacity-90 disabled:opacity-60"
-                style={{ backgroundColor: "var(--espresso)", color: "var(--paper)" }}
+                className="rise-btn w-full disabled:opacity-60"
               >
-                {loading ? "creating account..." : isTrial ? "create account & continue" : "create account"}
+                {loading ? "Creating account…" : isTrial ? "Create account and continue" : "Create account"}
               </button>
               <p className="text-center text-xs text-[var(--color-ink-soft)]">
                 By creating an account you agree to our{" "}
@@ -239,8 +241,6 @@ function SignUpForm() {
               Sign in
             </Link>
           </p>
-        </div>
-      </section>
-    </PageShell>
+    </AuthShell>
   );
 }

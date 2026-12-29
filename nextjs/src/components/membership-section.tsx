@@ -5,7 +5,7 @@ import { Art } from "@/components/rise/art";
 import { useStartTrial } from "@/lib/use-start-trial";
 
 const PERKS = [
-  "Early access to the MindShift app (coming soon)",
+  "Talk to Rise, your practice guide, with streaks and notes",
   "Our full on-demand library",
   "New videos every month",
   "Meditation & mindfulness series",

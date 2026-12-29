@@ -65,7 +65,7 @@ export function Footer() {
               <li><Link href="/pricing" className="hover:opacity-80">pricing</Link></li>
               <li><Link href="/community" className="hover:opacity-80">community</Link></li>
               <li><Link href="/recipes" className="hover:opacity-80">recipes</Link></li>
-              <li><Link href="/mindshift" className="hover:opacity-80">mindshift</Link></li>
+              <li><Link href="/practice" className="hover:opacity-80">my practice</Link></li>
               {wellnessTrackerEnabled && (
                 <li><Link href="/wellness" className="hover:opacity-80">wellness</Link></li>
               )}
