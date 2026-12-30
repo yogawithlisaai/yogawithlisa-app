@@ -1,4 +1,4 @@
-const SITE_URL = "https://classes.yogawithlisarose.com";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * One-time welcome email, sent after a new user confirms their account.

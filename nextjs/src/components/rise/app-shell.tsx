@@ -11,7 +11,7 @@ import { Wordmark } from "./wordmark";
  */
 export function AppShell({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col bg-white pt-[env(safe-area-inset-top)]">
       <div className="hidden sm:block">
         <Nav />
       </div>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -10,7 +10,15 @@ export const metadata: Metadata = {
   title: "Rise by Yoga with Lisa Rose",
   description:
     "On-demand classes, recipes, an AI practice tracker, and wellness check-ins with Lisa.",
+  appleWebApp: { capable: true, title: "Rise", statusBarStyle: "default" },
   openGraph: { images: ["/og-image.png"] },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { AppShell } from "@/components/rise/app-shell";
 import { Art } from "@/components/rise/art";
 import { ManagePlanButton } from "@/components/manage-plan-button";
+import { InstallRow } from "@/components/rise/install-row";
 import { SignOutRow } from "@/components/rise/sign-out-row";
 import { createClient } from "@/lib/supabase/server";
 
@@ -92,6 +93,7 @@ export default async function Profile() {
             Connected devices
             <span className="tag">coming soon</span>
           </li>
+          <InstallRow />
           <li><SignOutRow /></li>
         </ul>
       </div>
