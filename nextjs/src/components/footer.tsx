@@ -4,7 +4,7 @@ import Link from "next/link";
 import { wellnessTrackerEnabled } from "@/lib/feature-flags";
 import { useSession } from "@/lib/use-session";
 
-const WORK_WITH_LISA_URL = "https://yogawithlisarose.com/book.html";
+const WORK_WITH_LISA_URL = "/book";
 
 export function Footer() {
   const { session, supabase } = useSession();

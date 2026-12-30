@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Wordmark } from "@/components/rise/wordmark";
 import { useSession } from "@/lib/use-session";
 
-const WORK_WITH_LISA_URL = "https://yogawithlisarose.com/book.html";
+const WORK_WITH_LISA_URL = "/book";
 
 export function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);

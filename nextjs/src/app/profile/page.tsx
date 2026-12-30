@@ -14,7 +14,7 @@ const ROWS = [
   { label: "Recipes", href: "/recipes" },
   { label: "Practice reminders", href: "/reminders" },
   { label: "Email preferences", href: "/email-preferences" },
-  { label: "Ways to work with me", href: "https://yogawithlisarose.com/book.html" },
+  { label: "Ways to work with me", href: "/book" },
 ];
 
 function planLabel(priceId: string | null) {
