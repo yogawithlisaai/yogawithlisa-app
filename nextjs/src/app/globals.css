@@ -17,6 +17,13 @@
   --evergreen: #253e3f;
   --caramel: #ad8a6b;
 
+  /* Rise app additions (see ../../../design.md) */
+  --burgundy: #7a2e3a;
+  --blush: #f3e1de;
+  --chip: #f4eee8;
+  --hairline: #f0e8df;
+  --muted: #857468;
+
   --font-sans: "Space Grotesk", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --tracking-label: 0.18em;
@@ -77,5 +84,73 @@
     background: var(--sand);
     border-radius: var(--radius-card);
     padding: 1.5rem;
+  }
+
+  /* Rise app pieces. New screens use these; .label/.btn-brand/.card-brand serve older pages. */
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mocha);
+  }
+  .rise-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+  }
+  .rise-row {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.875rem;
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    background: #fff;
+    padding: 0.625rem;
+    text-align: left;
+  }
+  .rise-glass {
+    border-radius: 18px;
+    background: rgba(40, 26, 20, 0.72);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    padding: 0.75rem 0.875rem;
+    color: var(--paper);
+  }
+  .rise-btn {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    background: var(--espresso);
+    color: var(--paper);
+  }
+  .rise-btn-soft {
+    background: var(--wild-rose);
+    color: var(--espresso);
+  }
+  .rise-chip {
+    min-height: 40px;
+    flex: none;
+    border-radius: 14px;
+    padding: 0 1rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    background-color: var(--chip);
+    color: #6b574b;
+  }
+  .rise-chip[aria-pressed="true"] {
+    background-color: var(--espresso);
+    color: var(--paper);
+  }
+  :where(.rise-row, .rise-btn, .rise-chip, .rise-card):focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 2px;
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { APPLY_HREF, BALI_IMAGE_BASE, BALI_PAGE, INCLUDED, PAYMENT_LINK, PRICING, WEEKS } from "@/data/retreats";
 
 /**
  * Ported from bali-retreat-embed.html (a one-time static snapshot of
@@ -18,63 +19,6 @@ import { useEffect, useState } from "react";
  * BALI_ORIGIN is aetherayoga.com (Lisa's Aethera retreat brand), confirmed
  * against bali.html's own og:url metadata -- not a yogawithlisa.ai domain.
  */
-
-const BALI_ORIGIN = "https://aetherayoga.com";
-const BALI_PAGE = `${BALI_ORIGIN}/bali.html`;
-const BALI_IMAGE_BASE = `${BALI_ORIGIN}/images`;
-
-const WEEKS = [
-  {
-    label: "Week 1",
-    title: "Creator Universe",
-    dates: "🗓 April 17 - 23, 2027",
-    desc:
-      "We will transform the villa into a brand universe: morning routines, wellness rituals, behind-the-scenes moments, and aligned lifestyle content. A week of collaborative content creation alongside fellow creators, entrepreneurs, and global leaders. All meals will be hand prepared by an on-site personal chef.",
-    itineraryHref: `${BALI_PAGE}#itinerary-creator`,
-  },
-  {
-    label: "Week 2",
-    title: "Aethera Yoga",
-    dates: "🗓 April 24 - 30, 2027",
-    desc:
-      "Nourish mind, body and soul for a week in beautiful Canggu, Bali away from the noise in one of the most tranquil villas in the world. Enjoy daily yoga and meditation classes led by 3 Bali-trained, 500hr certified instructors: Lisa, Sara, and Sandra. All meals will be hand prepared by an on-site personal chef.",
-    itineraryHref: `${BALI_PAGE}#itinerary-yoga`,
-  },
-];
-
-const INCLUDED = [
-  "6 nights boutique villa accommodation",
-  "Daily yoga, meditation & breathwork sessions",
-  "Morning meditation & movement every day",
-  "Cacao ceremony & evening rituals",
-  "All meals -- fresh, local & plant-rich, prepared by your private chef",
-  "Temple & waterfall excursions (Pura Batu Ngaus, Tanah Lot)",
-  "Airport transfers to & from Ngurah Rai (DPS)",
-  "All ground transportation to planned group excursions",
-  "Welcome & closing ceremonies",
-  "Access to villa pools, grounds & amenities throughout your stay",
-];
-
-const PRICING = [
-  {
-    label: "Shared Room",
-    rows: [
-      ["1 Week", "$1,650"],
-      ["2 Weeks", "$3,300"],
-    ],
-  },
-  {
-    label: "Private Room",
-    note: "The whole room to yourself",
-    rows: [
-      ["1 Week", "$3,300"],
-      ["2 Weeks", "$6,600"],
-    ],
-  },
-];
-
-const PAYMENT_LINK = "https://www.paypal.com/ncp/payment/4RPRDYNM3L252";
-const APPLY_HREF = `${BALI_PAGE}#apply-modal`;
 
 function testImage(src: string): Promise<string | null> {
   return new Promise((resolve) => {
@@ -255,7 +199,7 @@ export function RetreatSessions() {
               <div key={week.label} className="rounded-xl bg-white p-6">
                 <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-[#8b6c5c]">{week.label}</p>
                 <h3 className="mb-2 font-serif text-lg text-[var(--color-ink)]">{week.title}</h3>
-                <p className="mb-3 text-sm font-medium text-[var(--color-ink)]">{week.dates}</p>
+                <p className="mb-3 text-sm font-medium text-[var(--color-ink)]">🗓 {week.dates}</p>
                 <p className="mb-4 text-sm text-[var(--color-ink-soft)]">{week.desc}</p>
                 <div className="flex flex-wrap gap-2.5">
                   <PillLink href={week.itineraryHref}>Itinerary &rarr;</PillLink>

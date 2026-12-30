@@ -1,10 +1,10 @@
+import { SITE_URL } from "@/lib/site";
 import type Stripe from "stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getStripe } from "@/lib/stripe";
 import { sendEmail } from "@/lib/resend";
 import { buildSetPasswordEmail } from "@/lib/email-templates/set-password";
 
-const SITE_URL = "https://classes.yogawithlisarose.com";
 
 /** Stripe → public.subscriptions, keyed on user_id. Shared by the webhook and the card-first
  * provisioning flow below so both write the exact same shape. */

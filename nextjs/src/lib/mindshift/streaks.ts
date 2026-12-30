@@ -6,7 +6,7 @@ function isoDate(d: Date) {
  * Pure function, zero dependencies — computes current/longest streak and total distinct
  * practice days from a list of YYYY-MM-DD date strings.
  */
-export function computeStreaks(dates: string[]) {
+export function computeStreaks(dates: string[], today = isoDate(new Date())) {
   const unique = Array.from(new Set(dates)).sort();
   if (unique.length === 0) return { currentStreak: 0, longestStreak: 0, totalDays: 0 };
 
@@ -28,8 +28,7 @@ export function computeStreaks(dates: string[]) {
 
   // current streak counting back from today
   let current = 0;
-  const cursor = new Date();
-  cursor.setUTCHours(0, 0, 0, 0);
+  const cursor = new Date(today + "T00:00:00Z");
   // allow today to be "not logged yet" without breaking streak
   if (!daySet.has(isoDate(cursor))) {
     cursor.setUTCDate(cursor.getUTCDate() - 1);

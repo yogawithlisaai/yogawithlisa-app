@@ -4,7 +4,7 @@ import Link from "next/link";
 import { wellnessTrackerEnabled } from "@/lib/feature-flags";
 import { useSession } from "@/lib/use-session";
 
-const WORK_WITH_LISA_URL = "https://yogawithlisarose.com/book.html";
+const WORK_WITH_LISA_URL = "/book";
 
 export function Footer() {
   const { session, supabase } = useSession();
@@ -19,7 +19,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-[1200px] flex-col gap-10 px-5 py-16 sm:px-6 md:flex-row md:justify-between">
         <div className="max-w-sm">
           <p className="lowercase" style={{ fontFamily: "var(--font-sans)", fontWeight: 300, fontSize: "1.5rem" }}>
-            yoga with lisa rose
+            rise by yoga with lisa rose
           </p>
           <p className="mt-4 text-sm leading-relaxed" style={{ color: "rgba(248,244,239,0.6)" }}>
             helping you find stillness in a loud world, one grounded practice at a time.
@@ -63,8 +63,9 @@ export function Footer() {
             <ul className="space-y-3 text-sm" style={{ color: "rgba(248,244,239,0.75)" }}>
               <li><Link href="/library" className="hover:opacity-80">classes</Link></li>
               <li><Link href="/pricing" className="hover:opacity-80">pricing</Link></li>
+              <li><Link href="/community" className="hover:opacity-80">community</Link></li>
               <li><Link href="/recipes" className="hover:opacity-80">recipes</Link></li>
-              <li><Link href="/mindshift" className="hover:opacity-80">mindshift</Link></li>
+              <li><Link href="/practice" className="hover:opacity-80">my practice</Link></li>
               {wellnessTrackerEnabled && (
                 <li><Link href="/wellness" className="hover:opacity-80">wellness</Link></li>
               )}

@@ -29,14 +29,14 @@ export function FreeSeriesEmailCapture() {
 
   if (isSuccess) {
     return (
-      <p className="mb-6 text-sm text-[var(--color-ink-soft)]">
-        You&rsquo;re in — we&rsquo;ll let you know when new free classes go up.
+      <p className="mt-5 text-sm text-[var(--color-ink-soft)]">
+        You&rsquo;re in. We&rsquo;ll let you know when new free classes go up.
       </p>
     );
   }
 
   return (
-    <div className="mb-6 flex flex-col gap-3 rounded-[16px] border border-[var(--color-line)] bg-white p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+    <div className="mt-5 flex flex-col gap-3 rounded-[22px] bg-[var(--paper)] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
       <p className="text-sm text-[var(--color-ink)]">
         Want to hear about new free classes? Drop your email, no account needed.
       </p>
@@ -53,12 +53,13 @@ export function FreeSeriesEmailCapture() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@email.com"
-          className="w-48 rounded-full border border-[var(--color-line)] bg-transparent px-4 py-2 text-sm text-[var(--color-ink)]"
+          aria-label="Email address"
+          className="h-12 min-w-0 flex-1 rounded-[18px] border border-[var(--color-line)] bg-white px-4 text-base text-[var(--color-ink)] sm:w-56 sm:flex-none"
         />
         <button
           type="submit"
           disabled={isPending}
-          className="whitespace-nowrap rounded-full bg-[var(--color-ink)] px-5 py-2 text-xs font-semibold uppercase tracking-widest text-white hover:opacity-90 disabled:opacity-60"
+          className="rise-btn whitespace-nowrap disabled:opacity-60"
         >
           {isPending ? "Joining…" : "Join"}
         </button>

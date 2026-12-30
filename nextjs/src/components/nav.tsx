@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { Wordmark } from "@/components/rise/wordmark";
 import { useSession } from "@/lib/use-session";
 
-const WORK_WITH_LISA_URL = "https://yogawithlisarose.com/book.html";
+const WORK_WITH_LISA_URL = "/book";
 
 export function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -27,18 +27,15 @@ export function Nav() {
           className="flex items-center gap-2.5 lowercase"
           style={{ color: "var(--espresso)" }}
         >
-          <Image src="/brand/logo-mark.svg" alt="" width={18} height={30} className="h-7 w-auto" />
-          <span
-            className="whitespace-nowrap text-sm sm:text-base"
-            style={{ fontFamily: "var(--font-sans)", fontWeight: 300, letterSpacing: "0.18em" }}
-          >
-            yoga with lisa rose
-          </span>
+          <Wordmark />
         </a>
 
-        <nav className="hidden items-center gap-6 sm:flex">
+        <nav className="hidden items-center gap-5 lg:flex">
           <Link href="/library" className="label hover:opacity-70">
-            library
+            classes
+          </Link>
+          <Link href="/retreats" className="label hover:opacity-70">
+            retreats
           </Link>
           <Link href="/pricing" className="label hover:opacity-70">
             pricing
@@ -49,7 +46,13 @@ export function Nav() {
           {session ? (
             <>
               <Link href="/dashboard" className="label hover:opacity-70">
-                dashboard
+                home
+              </Link>
+              <Link href="/community" className="label hover:opacity-70">
+                community
+              </Link>
+              <Link href="/profile" className="label hover:opacity-70">
+                profile
               </Link>
               <button type="button" onClick={handleSignOut} className="label hover:opacity-70">
                 sign out
@@ -67,7 +70,7 @@ export function Nav() {
           onClick={() => setMenuOpen((open) => !open)}
           aria-label="Menu"
           aria-expanded={menuOpen}
-          className="flex items-center justify-center sm:hidden"
+          className="flex items-center justify-center lg:hidden"
           style={{ color: "var(--espresso)" }}
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -79,9 +82,12 @@ export function Nav() {
       </div>
 
       {menuOpen && (
-        <div className="border-t sm:hidden" style={{ borderColor: "var(--line)", backgroundColor: "var(--sand)" }}>
+        <div className="border-t lg:hidden" style={{ borderColor: "var(--line)", backgroundColor: "var(--sand)" }}>
           <Link href="/library" onClick={() => setMenuOpen(false)} className="label block px-5 py-3">
-            library
+            classes
+          </Link>
+          <Link href="/retreats" onClick={() => setMenuOpen(false)} className="label block px-5 py-3">
+            retreats
           </Link>
           <Link href="/pricing" onClick={() => setMenuOpen(false)} className="label block px-5 py-3">
             pricing
@@ -92,7 +98,13 @@ export function Nav() {
           {session ? (
             <>
               <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="label block px-5 py-3">
-                dashboard
+                home
+              </Link>
+              <Link href="/community" onClick={() => setMenuOpen(false)} className="label block px-5 py-3">
+                community
+              </Link>
+              <Link href="/profile" onClick={() => setMenuOpen(false)} className="label block px-5 py-3">
+                profile
               </Link>
               <button
                 type="button"

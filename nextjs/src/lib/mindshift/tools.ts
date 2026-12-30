@@ -3,14 +3,19 @@ import { z } from "zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { computeStreaks } from "./streaks";
 import { getClassCatalog } from "@/lib/classes";
-import { isoDate, mapPracticeLog } from "@/lib/rows";
+import { mapPracticeLog } from "@/lib/rows";
+import { EVENTS } from "@/data/events";
+import { INCLUDED, PRICING, WEEKS } from "@/data/retreats";
+import recipesData from "@/data/recipes.json";
+import { RETREAT_IDS } from "@/lib/upcoming";
 
 /**
- * MindShift's three agent tools, bound to the authenticated user's Supabase
+ * MindShift's agent tools, bound to the authenticated user's Supabase
  * client (RLS scopes every query to that user). Ported 1:1 from the original
- * Hono/Drizzle module: logPractice, getRecentActivity, suggestClasses.
+ * Hono/Drizzle module: logPractice, getRecentActivity, suggestClasses. Rise added suggestRecipes,
+ * getRetreats and startBreathing.
  */
-export function buildMindShiftTools(supabase: SupabaseClient, userId: string) {
+export function buildMindShiftTools(supabase: SupabaseClient, userId: string, today: string) {
   const logPractice = tool({
     description:
       "Log a yoga practice session for the user. Call this whenever the user tells you they practiced, did a class, or wants to log their session.",
@@ -30,7 +35,7 @@ export function buildMindShiftTools(supabase: SupabaseClient, userId: string) {
         .from("practice_logs")
         .insert({
           user_id: userId,
-          date: input.date ?? isoDate(new Date()),
+          date: input.date ?? today,
           class_title: input.classTitle ?? null,
           style: input.style ?? null,
           duration_minutes: input.durationMinutes ?? null,
@@ -56,7 +61,7 @@ export function buildMindShiftTools(supabase: SupabaseClient, userId: string) {
         .eq("user_id", userId)
         .order("date", { ascending: false })
         .limit(14);
-      const streaks = computeStreaks((logs ?? []).map((l) => l.date));
+      const streaks = computeStreaks((logs ?? []).map((l) => l.date), today);
 
       return {
         logs: (logs ?? []).map(mapPracticeLog),
@@ -75,25 +80,77 @@ export function buildMindShiftTools(supabase: SupabaseClient, userId: string) {
       mood: z.string().optional().describe("User's current mood, to match tags/description"),
     }),
     async execute({ style, level, maxDuration, mood }) {
-      let filtered = await getClassCatalog(supabase);
+      let filtered = (await getClassCatalog(supabase)).filter((v) => v.available);
+      const all = filtered;
       if (style) filtered = filtered.filter((v) => v.style?.toLowerCase().includes(style.toLowerCase()));
       if (level) filtered = filtered.filter((v) => v.level === level);
       if (maxDuration) filtered = filtered.filter((v) => v.durationMinutes <= maxDuration);
       if (mood) {
         const m = mood.toLowerCase();
-        filtered = filtered.filter(
+        const byMood = filtered.filter(
           (v) =>
             v.description?.toLowerCase().includes(m) ||
             v.tags?.some((t: string) => t.toLowerCase().includes(m)),
         );
+        // Most classes have no mood tags yet, so a mood never narrows the list to nothing.
+        if (byMood.length > 0) filtered = byMood;
       }
+      const exact = filtered.length > 0;
+      if (!exact) filtered = all;
       // Strip videoSource/videoRef — the client fetches playback access via /video-url, never
       // from a tool result.
       return {
+        exactMatch: exact,
         matches: filtered.slice(0, 5).map(({ videoSource: _videoSource, videoRef: _videoRef, ...safe }) => safe),
       };
     },
   });
 
-  return { logPractice, getRecentActivity, suggestClasses };
+  const suggestRecipes = tool({
+    description: "Find recipes from the member recipe library by ingredient, meal or goal.",
+    inputSchema: z.object({
+      keywords: z.array(z.string()).describe("Single words to look for, e.g. lentil, breakfast, ginger"),
+    }),
+    async execute({ keywords }) {
+      const words = keywords.map((k) => k.toLowerCase().trim()).filter(Boolean);
+      const scored = recipesData
+        .map((r) => {
+          const text = [r.title, r.description, ...r.tags, ...r.ingredients].join(" ").toLowerCase();
+          return { r, score: words.filter((w) => text.includes(w)).length };
+        })
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score);
+      return {
+        matches: scored.slice(0, 3).map(({ r }) => ({ id: r.id, title: r.title, description: r.description, tags: r.tags })),
+      };
+    },
+  });
+
+  const getRetreats = tool({
+    description: "Dates, places, prices and what's included for Lisa's upcoming retreats, including Bali with Aethera.",
+    inputSchema: z.object({}),
+    async execute() {
+      const retreats = EVENTS.filter((e) => RETREAT_IDS.includes(e.id) && e.endDateISO >= today).map((e) => ({
+        id: e.id,
+        title: e.title,
+        location: e.location,
+        dates: e.dateLabel,
+      }));
+      return {
+        retreats,
+        bali: { weeks: WEEKS.map(({ title, dates, desc }) => ({ title, dates, desc })), prices: PRICING, included: INCLUDED },
+      };
+    },
+  });
+
+  const startBreathing = tool({
+    description:
+      "Offer a guided box breathing timer inside the app. Call it when breathwork would help and the user is open to it. The app shows a start button.",
+    inputSchema: z.object({ rounds: z.number().int().min(1).max(20).describe("Each round takes 16 seconds. Default 4.") }),
+    async execute({ rounds }) {
+      return { rounds };
+    },
+  });
+
+  return { logPractice, getRecentActivity, suggestClasses, suggestRecipes, getRetreats, startBreathing };
 }

@@ -4,7 +4,7 @@
  * of this policy lives at https://www.yogawithlisarose.com/privacy.html; keep the two in sync.
  */
 
-export const privacyPolicyLastUpdated = "September 20, 2026";
+export const privacyPolicyLastUpdated = "December 27, 2026";
 
 export const privacyPolicyIntro =
   'This Privacy Policy describes how Yoga with Lisa Rose by Lisa Eshun-Wilson & Associates, LLC ("Yoga with Lisa Rose," "we," "us," or "our") collects, uses, and shares information about you.';
@@ -120,7 +120,21 @@ export const privacyPolicySections: PrivacyPolicySection[] = [
         heading: "Practice and Wellness Content You Create",
         blocks: [
           p(
-            "If you use MindShift, our practice journal, we store the entries, reflections, and practice logs you choose to create, along with the dates and times you created them. You control this content and can delete individual entries or your entire account at any time.",
+            "If you use the Rise practice guide and journal (also called MindShift), we store the entries, reflections, and practice logs you choose to create, along with the dates and times you created them. You control this content and can delete individual entries or your entire account at any time.",
+          ),
+        ],
+      },
+      {
+        heading: "Community Content",
+        blocks: [
+          p(
+            "If you join the Rise community, we collect the display name you choose and the posts, comments, likes, saves, reports, and blocks you make. Your display name, posts, and comments are visible to other signed-in members, including members with free accounts. Your email address is not shown. Your saves are not shown to other members, and we do not tell members who reported or blocked them.",
+          ),
+          p(
+            "Please do not post health details or other private information you would not want other members to see. Other members may copy or share what you post, and we cannot control how they use it.",
+          ),
+          p(
+            "We may review, hide, or remove content and suspend posting to keep the community safe. You can delete your own posts and comments at any time.",
           ),
         ],
       },
@@ -179,7 +193,8 @@ export const privacyPolicySections: PrivacyPolicySection[] = [
             "Google provides the optional sign-in described above, and provides analytics on our marketing website.",
             "Vercel hosts our member platform and processes standard server request information, including IP addresses.",
             "Cloudflare stores and delivers our class video files and images.",
-            "Anthropic processes the messages you send within MindShift in order to generate responses. Your messages are sent to Anthropic's API to produce a reply and are not used to train their models.",
+            "Mux stores and streams some of our member class videos.",
+            "Anthropic processes the messages you send to Rise, our practice guide (also called MindShift), in order to generate responses. When Rise looks at your recent practice to answer you, your practice logs, including mood and notes, are sent too. Your messages are sent to Anthropic's API to produce a reply and are not used to train their models.",
             "Email and messaging providers deliver account confirmations, password resets, and, where you have opted in, reminders and updates.",
             "Scheduling and payment providers handle session bookings and process payments. We do not store full payment card numbers on our systems.",
           ]),
@@ -216,6 +231,9 @@ export const privacyPolicySections: PrivacyPolicySection[] = [
           ),
           p(
             "Deletion removes your account record, your name and email address, your practice journal entries, and your preferences from our active systems. Residual copies may persist in encrypted backups for a limited period before being overwritten in the ordinary course. We may retain a minimal record of the transaction history we are required to keep for tax and accounting purposes, and any information we are otherwise required to retain by law.",
+          ),
+          p(
+            "Deleting your account also removes your community profile, posts, and comments from our active systems, along with any comments others left on your posts.",
           ),
           p(
             "If you signed in with Google, deleting your account with us does not delete your Google account. You may separately revoke our access from your Google Account permissions page (myaccount.google.com/permissions).",

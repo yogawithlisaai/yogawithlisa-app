@@ -6,7 +6,7 @@ import { PageShell } from "@/components/page-shell";
 import { useStartTrial } from "@/lib/use-start-trial";
 
 const PERKS = [
-  "Early access to the MindShift app (coming soon)",
+  "Talk to Rise, your practice guide, with streaks and notes",
   "The full on-demand class library",
   "New classes every month",
   "Monthly live classes",

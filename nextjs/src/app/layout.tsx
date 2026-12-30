@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -7,10 +7,18 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ??
       (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000"),
   ),
-  title: "Yoga with Lisa Rose",
+  title: "Rise by Yoga with Lisa Rose",
   description:
     "On-demand classes, recipes, an AI practice tracker, and wellness check-ins with Lisa.",
+  appleWebApp: { capable: true, title: "Rise", statusBarStyle: "default" },
   openGraph: { images: ["/og-image.png"] },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -75,3 +75,6 @@ scripts/
 !packages/mobile/scripts/
 packages/mobile/scripts/*
 !packages/mobile/scripts/generate-ios-certs.py
+
+# Raw class footage: lives in Mux and Cloudflare, never in git
+on-demand-yoga-class-library/
